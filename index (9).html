@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rizovate Solutions</title>
+<meta name="description" content="Rizovate Solutions is a software and IT services company in Delhi, India: Salesforce, custom web and mobile apps, AI solutions, integrations and cloud.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: confident enterprise IT firm at night; dark, glowing, precise.
+IDEA: a control room: every service shown as a lit system on a dark screen.
+PICTURE: a rotating particle globe behind the hero; glowing generated art (chip, cloud, network, voice, portal) on every card.
+COLOUR and TYPE: near-black #05070d, navy panels, electric blue #3b9bff, violet #9b6bff, pink #ff4fa3, teal #2ee6c5; Sora throughout.
+LAYOUT: Quadrant-style flow: mega menu, hero slider, platforms, facts, image pillars, services, solution cards, Salesforce, industries, stack, process, models, FAQ, contact, footer.
+*/
+:root{color-scheme:dark;--bg:#05070d;--bg2:#0a0e1a;--card:#0d1222;--ink:#f1f4fb;--soft:#a7b0c6;--line:#1d2438;
+--blue:#3b9bff;--violet:#9b6bff;--pink:#ff4fa3;--teal:#2ee6c5;--amber:#ffb547;--coral:#ff6b5b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Sora,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--blue)}
+.band{padding:clamp(52px,7vw,104px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-weight:600;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,60px);letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.4vw,42px);letter-spacing:-.01em}
+h3{font-size:20px;line-height:1.3}
+p{margin:0 0 1em;max-width:66ch}
+.lead{font-size:clamp(16px,1.5vw,18px);color:var(--soft);font-weight:300}
+.small{font-size:14px;color:var(--soft)}
+.kick{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin:0 0 10px}
+.kick b{color:var(--violet);font-weight:600}
+.alt{background:var(--bg2)}
+.btn{display:inline-flex;align-items:center;gap:10px;justify-content:center;min-height:48px;padding:0 22px;border-radius:6px;background:#fff;color:#05070d;text-decoration:none;font:600 15px Sora,sans-serif;border:0;cursor:pointer}
+.btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.45)}
+.btn.grad{background:linear-gradient(90deg,var(--blue),var(--violet));color:#fff}
+.more{font-weight:600;text-decoration:none;color:#fff;display:inline-flex;gap:8px;align-items:center}
+.more::after{content:"→"}
+.more:hover{color:var(--blue)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,.slides:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px 56px;margin-bottom:44px;align-items:end}
+@media(max-width:860px){.head{grid-template-columns:1fr}}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(5,7,13,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:10px max(5vw,16px)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font-weight:700;font-size:18px;margin-inline-end:auto}
+.brand svg{width:34px;height:34px;flex:none}
+.menu{display:flex;gap:2px;align-items:center}
+.menu>a,.menu>div>button{color:#e5e9f3;text-decoration:none;padding:10px 14px;border-radius:6px;font:500 15px Sora,sans-serif;background:none;border:0;cursor:pointer;min-height:44px}
+.menu>a:hover,.menu>div>button:hover,.menu>div>button[aria-expanded=true]{background:#141a2c;color:#fff}
+.menu>div>button::after{content:"";display:inline-block;width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin-inline-start:9px;vertical-align:3px}
+.mega{display:none;position:absolute;left:0;right:0;top:100%;background:#080b15;border-bottom:1px solid var(--line);box-shadow:0 30px 60px -30px #000}
+.mega.open{display:block}
+.mega .in{max-width:1240px;margin:0 auto;padding:30px max(5vw,16px) 34px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 40px}
+.mega h4{margin:0 0 10px;font-size:13px;font-weight:600;color:var(--violet);letter-spacing:.08em;text-transform:uppercase}
+.mega a{display:block;padding:6px 0;color:#dfe4ef;text-decoration:none;font-size:15px}
+.mega a:hover{color:var(--blue)}
+.mega .note{background:linear-gradient(140deg,#16133a,#0d1a33);border:1px solid #2a2f55;border-radius:10px;padding:20px}
+.mega .note p{color:var(--soft);font-size:14px}
+.burger{display:none}
+@media(max-width:940px){
+ .burger{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border:1px solid var(--line);border-radius:6px;background:transparent;color:#fff;cursor:pointer}
+ .menu{display:none;position:absolute;left:0;right:0;top:100%;background:#080b15;flex-direction:column;align-items:stretch;padding:8px max(5vw,16px) 18px;border-bottom:1px solid var(--line);max-height:calc(100vh - 66px);overflow:auto}
+ .menu.open{display:flex}
+ .menu>a,.menu>div>button{text-align:start;width:100%}
+ .mega{position:static;box-shadow:none;border:0}
+ .mega .in{grid-template-columns:1fr;padding:6px 14px 12px;gap:14px}
+ .nav>.btn{display:none}
+}
+
+/* hero: scroll-driven */
+.hero{position:relative;background:radial-gradient(900px 600px at 78% 40%,#0b2a5a 0%,transparent 60%),radial-gradient(700px 500px at 100% 100%,#2a0f4f 0%,transparent 60%),var(--bg)}
+.stick{position:relative;min-height:min(calc(100svh - var(--hh,66px)),820px);overflow:hidden;display:flex;align-items:center;padding:clamp(40px,6vw,72px) max(5vw,16px)}
+#globe{position:absolute;top:0;right:0;width:min(50vw,720px);height:100%}
+.stick .wrap{position:relative;width:100%}
+.copy{max-width:660px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:30px}
+.tabs button{font:500 14px Sora,sans-serif;color:#d6dbe7;background:rgba(10,14,26,.6);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:0 16px;min-height:42px;cursor:pointer;transition:background .3s,color .3s}
+.tabs button[aria-selected=true]{background:#fff;color:#05070d;border-color:#fff}
+.slides{display:grid}
+.slide{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(28px);transition:opacity .5s ease,transform .5s ease,visibility 0s .5s}
+.slide.on{opacity:1;visibility:visible;transform:none;transition:opacity .5s ease,transform .5s ease}
+.slide .lead{margin-top:18px;color:#c8d0e2}
+.slide .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.pts{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0;list-style:none}
+.pts li{font-size:13px;color:#e6eaf3;border:1px solid rgba(255,255,255,.18);background:rgba(10,14,26,.55);border-radius:999px;padding:4px 12px}
+.ctrl{display:flex;align-items:center;gap:14px;margin-top:34px}
+.ctrl button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(5,7,13,.5);color:#fff;cursor:pointer;font-size:18px;flex:none}
+.prog{flex:1;max-width:240px;height:3px;border-radius:2px;background:rgba(255,255,255,.15);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--violet),var(--pink))}
+.ctrl .count{font-size:14px;color:var(--soft);white-space:nowrap}
+.hint{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);font-size:13px;color:var(--soft);display:flex;align-items:center;gap:8px;transition:opacity .4s}
+.hint svg{width:16px;height:16px}
+.badge{position:absolute;right:max(5vw,16px);top:24px;display:flex;align-items:center;gap:10px;background:rgba(10,14,26,.72);border:1px solid rgba(255,255,255,.14);border-radius:8px;padding:10px 14px;font-size:13px;color:#dfe4ef}
+.badge i{width:9px;height:9px;border-radius:50%;background:var(--teal);box-shadow:0 0 12px var(--teal)}
+@media(prefers-reduced-motion:reduce){.slide,.slide.on{transition:none;transform:none}}
+@media(max-width:860px){#globe{right:-30%;width:110vw;opacity:.4}.badge{display:none}.tabs button{min-height:38px;padding:0 12px;font-size:13px}}
+@media(max-width:860px){.hint{display:none}}
+
+
+/* strip */
+.strip{padding:22px max(5vw,16px);border-block:1px solid var(--line);background:#070a13}
+.strip .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 36px}
+.strip b{font-weight:400;font-size:14px;color:var(--soft)}
+.strip span{font-weight:600;font-size:18px;color:#cfd6e6}
+
+/* facts */
+.facts{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 56px;align-items:center}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.nums div{padding:22px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.nums strong{display:block;font-size:clamp(30px,3.6vw,44px);line-height:1;font-weight:700;background:linear-gradient(90deg,var(--c),#fff);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:8px}
+.nums span{font-size:14px;color:var(--soft)}
+@media(max-width:860px){.facts{grid-template-columns:1fr}}
+
+/* image cards */
+.art{display:block;width:100%;height:auto;aspect-ratio:3/2;background:#060914}
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.pillars article{background:#0b1020;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.pillars .body{padding:26px 26px 28px;display:flex;flex-direction:column;flex:1}
+.pillars p{color:var(--soft);font-size:15px;margin:12px 0 20px;flex:1}
+@media(max-width:900px){.pillars{grid-template-columns:1fr}}
+
+/* services */
+.services{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.services article{padding:26px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 14%,var(--card)),var(--card) 55%)}
+.services .ic{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 22%,transparent);border:1px solid color-mix(in srgb,var(--c) 50%,transparent);margin-bottom:16px;box-shadow:0 0 22px -6px var(--c)}
+.services .ic svg{width:22px;height:22px}
+.services p{font-size:15px;color:var(--soft);margin:10px 0 12px}
+.services ul{margin:0;padding-inline-start:18px;font-size:14px;color:#d3d9e6}
+.services li{margin:4px 0}.services li::marker{color:var(--c)}
+@media(max-width:900px){.services{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.services{grid-template-columns:1fr}}
+
+/* solution cards (insight style) */
+.fil{display:flex;flex-wrap:wrap;gap:8px;margin:-14px 0 28px}.fil button{font:500 14px Sora,sans-serif;color:#d6dbe7;background:transparent;border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:0 16px;min-height:42px;cursor:pointer}.fil button[aria-pressed=true]{background:#fff;color:#05070d;border-color:#fff}.sol article[hidden]{display:none}
+.sol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.sol article{background:#0a0d18;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.sol .body{padding:24px 22px;flex:1;min-height:210px}
+.sol h3{font-size:19px;margin-top:6px}
+.sol p{font-size:14px;color:var(--soft);margin:12px 0 0}
+.sol .art{aspect-ratio:4/3}
+@media(max-width:1000px){.sol{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.sol{grid-template-columns:1fr}.sol .body{min-height:0}}
+
+/* spotlight */
+.spot{background:radial-gradient(800px 500px at 85% 50%,#2b1065,transparent 65%),radial-gradient(600px 400px at 0% 0%,#0b2d5c,transparent 60%),#070912}
+.spot .grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(28px,5vw,64px);align-items:center}
+.spot ol{margin:24px 0 0;padding:0;list-style:none;counter-reset:k}
+.spot li{counter-increment:k;display:grid;grid-template-columns:42px 1fr;gap:12px;padding:14px 0;border-top:1px solid rgba(255,255,255,.12)}
+.spot li::before{content:counter(k);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--violet));font-size:14px;font-weight:700}
+.spot .frame{border-radius:14px;overflow:hidden;border:1px solid #2a2f55;box-shadow:0 30px 80px -30px #6b3cff}
+@media(max-width:860px){.spot .grid{grid-template-columns:1fr}}
+
+/* table */
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:start;font-weight:500;font-size:13px;color:var(--soft);padding:12px 14px 12px 0;border-bottom:1px solid #39415c}
+td{padding:16px 14px 16px 0;border-bottom:1px solid var(--line);vertical-align:top;color:#d3d9e6}
+td:first-child{font-weight:600;color:#fff}
+td.tag{color:var(--teal);font-size:14px}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-size:12px;color:var(--soft);font-weight:400}}
+
+/* industries */
+.inds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.inds div{border:1px solid color-mix(in srgb,var(--c) 35%,var(--line));border-radius:12px;padding:20px;background:radial-gradient(240px 140px at 100% 0%,color-mix(in srgb,var(--c) 22%,transparent),transparent 70%),var(--card)}
+.inds h3{font-size:16px;color:#fff}
+.inds p{font-size:14px;color:var(--soft);margin:8px 0 0}
+@media(max-width:900px){.inds{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.inds{grid-template-columns:1fr}}
+
+/* tech */
+.stack-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.stack-grid div{padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.stack-grid h3{font-size:16px;margin-bottom:12px;color:var(--c)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:13px;border:1px solid color-mix(in srgb,var(--c) 40%,transparent);background:color-mix(in srgb,var(--c) 12%,transparent);color:#e6eaf3;border-radius:999px;padding:3px 10px}
+@media(max-width:1000px){.stack-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.stack-grid{grid-template-columns:1fr}}
+
+/* process */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;counter-reset:s}
+.steps li{counter-increment:s;padding:22px 18px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.steps li::before{content:"Step " counter(s);display:block;font-size:12px;font-weight:600;color:var(--c);margin-bottom:10px}
+.steps h3{font-size:18px}
+.steps p{font-size:14px;color:var(--soft);margin:8px 0 0}
+@media(max-width:1000px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.steps{grid-template-columns:1fr}}
+
+/* models, why, faq */
+.models{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.models article{border:1px solid var(--line);border-radius:12px;padding:26px;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 18%,var(--card)),var(--card) 60%);border-top:3px solid var(--c)}
+.models .when{font-size:13px;color:var(--c);font-weight:600;margin:8px 0 12px}
+.models p{font-size:15px;color:var(--soft);margin:0}
+@media(max-width:860px){.models{grid-template-columns:1fr}}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.why div{padding:22px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.why h3{font-size:17px}
+.why h3::before{content:"";display:block;width:28px;height:4px;border-radius:2px;background:var(--c);margin-bottom:14px;box-shadow:0 0 12px var(--c)}
+.why p{font-size:14px;color:var(--soft);margin:8px 0 0}
+@media(max-width:860px){.why{grid-template-columns:1fr}}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 56px}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:20px 0;font-weight:500;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--blue);font-size:22px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--soft);font-size:15px}
+
+/* careers */
+.careers{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between;border-radius:16px;padding:clamp(24px,3.4vw,44px);background:linear-gradient(120deg,#1a1147,#0e2a57 55%,#0b3b44);border:1px solid #2b3160}
+
+/* contact */
+.contact{background:radial-gradient(700px 500px at 0% 100%,#0b3b44,transparent 60%),radial-gradient(700px 500px at 100% 0%,#2b1065,transparent 60%),#06080f}
+.contact .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,72px)}
+.contact a{color:#fff}.contact a.btn:not(.ghost):not(.grad){color:#05070d}
+.reach{list-style:none;padding:0;margin:28px 0 0}
+.reach li{padding:14px 0;border-top:1px solid rgba(255,255,255,.12)}
+.reach b{display:block;font-size:13px;font-weight:400;color:var(--soft)}
+form{display:grid;gap:14px;background:#0c1122;border:1px solid #232a44;border-radius:14px;padding:clamp(20px,3vw,32px)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.row2{grid-template-columns:1fr}.contact .grid{grid-template-columns:1fr}}
+label{display:grid;gap:6px;font-size:14px;font-weight:500;color:#dfe4ef}
+input,select,textarea{font:16px Sora,sans-serif;color:#fff;background:#070a14;border:1px solid #2a3150;border-radius:8px;padding:11px 12px;min-height:48px;width:100%}
+textarea{min-height:120px;resize:vertical}
+::placeholder{color:#6f7891}
+.err{color:var(--coral);font-size:14px;min-height:1em;margin:0}
+.ok{display:none;border:1px solid rgba(46,230,197,.45);background:rgba(46,230,197,.1);border-radius:10px;padding:14px 16px;font-size:15px}.ok.show{display:block}
+#send[disabled]{opacity:.6;cursor:wait}
+.done{display:none;border:1px solid #2a3150;border-radius:10px;padding:16px;background:#070a14}
+.done.show{display:block}
+.done pre{white-space:pre-wrap;font:13px/1.5 Sora,sans-serif;margin:10px 0;max-height:180px;overflow:auto;color:#d3d9e6}
+.done .acts{display:flex;gap:10px;flex-wrap:wrap}
+
+/* footer */
+footer{background:#03050a;border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) max(5vw,16px) 26px;font-size:14px}
+.fcols{display:grid;grid-template-columns:minmax(0,4fr) repeat(3,minmax(0,2fr));gap:28px 40px}
+.fcols h4{margin:0 0 14px;font-size:14px;font-weight:600;color:#fff}
+.fcols a{display:block;color:var(--soft);text-decoration:none;padding:4px 0}
+.fcols a:hover{color:var(--blue)}
+.fbase{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;border-top:1px solid var(--line);margin-top:36px;padding-top:20px;font-size:13px;color:#7d869d}
+@media(max-width:860px){.fcols{grid-template-columns:1fr 1fr}.fcols>div:first-child{grid-column:1/-1}}
+
+.help{position:fixed;right:18px;bottom:18px;z-index:15;display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 18px 0 14px;border-radius:999px;background:linear-gradient(90deg,var(--blue),var(--violet));color:#fff;text-decoration:none;font-weight:600;font-size:15px;box-shadow:0 12px 30px -10px #6b3cff}
+.help svg{width:22px;height:22px}
+@media(max-width:480px){.help span{display:none}.help{padding:0 14px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="nav">
+  <a class="brand" href="#top" aria-label="Rizovate Solutions home">
+   <svg viewBox="0 0 34 34" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b9bff"/><stop offset="1" stop-color="#9b6bff"/></linearGradient></defs><rect x="1" y="1" width="32" height="32" rx="8" fill="url(#lg)"/><path d="M11 24V10h6.2c3 0 4.8 1.7 4.8 4.2 0 2-1.1 3.4-3 3.9L23 24h-3.4l-3.3-5.6H14V24z M14 15.9h3c1.3 0 2-.6 2-1.7s-.7-1.7-2-1.7h-3z" fill="#fff"/><circle cx="25.5" cy="24" r="2.2" fill="#2ee6c5"/></svg>
+   Rizovate Solutions
+  </a>
+  <nav class="menu" id="menu" aria-label="Main">
+   <div>
+    <button type="button" aria-expanded="false" aria-controls="m1">What we do</button>
+    <div class="mega" id="m1"><div class="in">
+     <div><h4>Services</h4><div id="megaSvc"></div></div>
+     <div><h4>Industries</h4><div id="megaInd"></div></div>
+     <div class="note"><h3 style="font-size:17px">Not sure where to start?</h3><p style="margin-top:8px">Tell us the problem. Our business analyst will suggest the right approach, whether that is Salesforce, a custom app or both.</p><a class="more" href="#contact">Book a discovery call</a></div>
+    </div></div>
+   </div>
+   <div>
+    <button type="button" aria-expanded="false" aria-controls="m2">Who we are</button>
+    <div class="mega" id="m2"><div class="in">
+     <div><h4>Company</h4><a href="#about">About Rizovate</a><a href="#why">Why choose us</a><a href="#process">How we work</a></div>
+     <div><h4>Working with us</h4><a href="#models">Engagement models</a><a href="#faq">FAQ</a><a href="#careers">Careers</a></div>
+     <div class="note"><h3 style="font-size:17px">Rizovate Solutions Private Limited</h3><p style="margin:8px 0 0">Incorporated in Delhi in 2024. CIN U62099DL2024PTC424855.</p></div>
+    </div></div>
+   </div>
+   <a href="#solutions">Solutions</a>
+   <a href="#salesforce">Salesforce</a>
+   <a href="#careers">Careers</a>
+  </nav>
+  <a class="btn" href="#contact">Let's talk</a>
+  <button class="burger" type="button" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+ </div>
+</header>
+
+<main id="top">
+<section class="hero" id="hero" aria-label="What Rizovate does">
+ <div class="stick">
+  <canvas id="globe" aria-hidden="true"></canvas>
+  <div class="badge"><i></i>Salesforce, custom software, AI and cloud, one team</div>
+  <div class="wrap">
+   <div class="copy">
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="slides" id="slides" aria-live="polite"></div>
+    <div class="ctrl"><button type="button" id="prev" aria-label="Previous">‹</button><button type="button" id="next" aria-label="Next">›</button><div class="prog" aria-hidden="true"><i id="bar"></i></div><span class="count" id="count"></span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="strip" aria-label="Platforms we work on"><div class="wrap">
+ <b>Platforms we work on</b><span>Salesforce</span><span>AWS</span><span>OpenAI</span><span>Gemini</span><span>WhatsApp</span><span>React</span><span>Node.js</span><span>PostgreSQL</span>
+</div></section>
+
+<section class="band" id="about"><div class="wrap facts">
+ <div>
+  <p class="kick">About <b>Rizovate</b></p>
+  <h2>A software company built around business problems</h2>
+  <p class="lead" style="margin-top:18px">Rizovate Solutions is a Delhi-based team of developers and business analysts. We design, build and run CRM systems, custom software and AI solutions for companies that want technology to fit the way they work.</p>
+  <a class="more" href="#services">See all services</a>
+ </div>
+ <div class="nums">
+  <div style="--c:var(--blue)"><strong>2024</strong><span>Incorporated in Delhi</span></div>
+  <div style="--c:var(--violet)"><strong>9</strong><span>Service lines, one team</span></div>
+  <div style="--c:var(--teal)"><strong>All</strong><span>Salesforce clouds covered</span></div>
+  <div style="--c:var(--pink)"><strong>End to end</strong><span>From requirement to support</span></div>
+ </div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+ <div class="head"><h2>Three things we do best</h2><p class="lead" style="margin:0">Most projects draw on all three. Pick one, or let us combine them into one solution.</p></div>
+ <div class="pillars" id="pillars"></div>
+</div></section>
+
+<section class="band" id="services"><div class="wrap">
+ <div class="head"><h2>Services</h2><p class="lead" style="margin:0">From a CRM rollout to a custom app built from scratch, we take on the full job: understanding the requirement, designing it, building it, and running it after launch.</p></div>
+ <div class="services" id="svc"></div>
+</div></section>
+
+<section class="band alt" id="solutions"><div class="wrap">
+ <div class="head"><h2>Solutions we build</h2><p class="lead" style="margin:0">Salesforce clouds, messaging, AI and custom apps our team delivers, each shaped to your process. Filter by what you need.</p></div>
+ <div class="fil" id="fil" role="group" aria-label="Filter solutions"></div>
+ <div class="sol" id="solList"></div>
+</div></section>
+
+<section class="band spot" id="ai"><div class="wrap grid">
+ <div>
+  <p class="kick">Solution <b>spotlight</b></p>
+  <h2>AI voice agents that answer, understand and act</h2>
+  <p class="lead" style="margin-top:16px">Phone calls answered by an AI that understands the caller, speaks Indian languages, and puts the details straight into your system.</p>
+  <ol>
+   <li><div><strong>Answers every call</strong><br><span class="small">Speech recognition and natural replies, day and night.</span></div></li>
+   <li><div><strong>Understands many languages</strong><br><span class="small">Detects the caller's language and responds in it.</span></div></li>
+   <li><div><strong>Creates the record</strong><br><span class="small">Call summary and details saved to your CRM or portal.</span></div></li>
+   <li><div><strong>Alerts the right team</strong><br><span class="small">Assignment, escalation and callbacks from one dashboard.</span></div></li>
+  </ol>
+  <a class="btn" href="#contact" style="margin-top:26px">Discuss an AI solution</a>
+ </div>
+ <div class="frame" id="spotArt"></div>
+</div></section>
+
+<section class="band" id="salesforce"><div class="wrap">
+ <div class="head"><div><p class="kick">Salesforce <b>expertise</b></p><h2>Salesforce, across every cloud</h2></div><p class="lead" style="margin:0">Salesforce is one of our deepest strengths. We configure, customise and connect whichever clouds your business needs.</p></div>
+ <div class="scroll"><table class="stack"><thead><tr><th>Cloud</th><th>What we set up</th><th>Typical fit</th></tr></thead><tbody id="cloudRows"></tbody></table></div>
+</div></section>
+
+<section class="band alt" id="industries"><div class="wrap">
+ <div class="head"><h2>Industries we build for</h2><p class="lead" style="margin:0">The technology stays the same; the workflows don't. We learn your industry's process before we write a line of code.</p></div>
+ <div class="inds" id="inds"></div>
+</div></section>
+
+<section class="band" id="tech"><div class="wrap">
+ <div class="head"><h2>Technology we build with</h2><p class="lead" style="margin:0">We pick the stack that fits the problem, not the other way round. These are the tools our team works with every day.</p></div>
+ <div class="stack-grid" id="techGrid"></div>
+</div></section>
+
+<section class="band alt" id="process"><div class="wrap">
+ <div class="head"><h2>How a project runs with us</h2><p class="lead" style="margin:0">Every engagement moves through the same six stages, so you always know what is done, what is next and who owns it.</p></div>
+ <ol class="steps" id="steps"></ol>
+</div></section>
+
+<section class="band" id="models"><div class="wrap">
+ <div class="head"><h2>Ways to work together</h2><p class="lead" style="margin:0">Pick the model that matches how clear your scope is today. You can move between them as the work grows.</p></div>
+ <div class="models" id="modelList"></div>
+</div></section>
+
+<section class="band alt" id="why"><div class="wrap">
+ <div class="head"><h2>Why teams choose Rizovate</h2><p class="lead" style="margin:0">One team for CRM, custom software, AI and cloud, so you don't juggle three vendors.</p></div>
+ <div class="why" id="whyList"></div>
+</div></section>
+
+<section class="band" id="faq"><div class="wrap two">
+ <div><h2>Questions clients ask first</h2><p class="lead" style="margin-top:16px">Something else on your mind? Ask us directly.</p><a class="more" href="#contact">Contact the team</a></div>
+ <div id="faqList"></div>
+</div></section>
+
+<section class="band" id="careers" style="padding-top:0"><div class="wrap careers">
+ <div><h2>Careers at Rizovate</h2><p class="lead" style="margin:14px 0 0;color:#cdd5e6">We are always glad to hear from Salesforce developers, full-stack engineers and business analysts who like solving real business problems.</p></div>
+ <div><a class="btn" href="mailto:marketingTeam@RizovateSolutions.com?subject=Job%20application">Send your CV</a><p class="small" style="margin:8px 0 0">marketingTeam@RizovateSolutions.com</p></div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap grid">
+ <div>
+  <p class="kick">Contact <b>us</b></p>
+  <h2>Tell us what you want to build</h2>
+  <p class="lead" style="margin-top:18px">Share a few lines about your project. We reply within one working day with questions, or a plan if the scope is already clear.</p>
+  <ul class="reach">
+   <li><b>Email</b><a href="mailto:marketingTeam@RizovateSolutions.com">marketingTeam@RizovateSolutions.com</a></li>
+   <li><b>Office</b>Delhi, India</li>
+   <li><b>Working hours</b>Monday to Saturday, 10:00 to 19:00 IST, with overlap for UK, EU and US clients</li>
+  </ul>
+ </div>
+ <form id="f" novalidate>
+  <div class="row2">
+   <label for="nm">Your name<input id="nm" name="name" autocomplete="name" required></label>
+   <label for="co">Company<input id="co" name="company" autocomplete="organization"></label>
+  </div>
+  <div class="row2">
+   <label for="em">Work email<input id="em" name="email" type="email" autocomplete="email" required></label>
+   <label for="ph">Phone (Optional)<input id="ph" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+91 98765 43210"></label>
+  </div>
+  <input type="text" name="_honey" id="hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+  <label for="ty">What do you need?<select id="ty" name="need">
+   <option>Salesforce implementation or support</option><option>Web application</option><option>Mobile app</option><option>AI solution or chatbot</option><option>Integration between systems</option><option>Cloud or DevOps setup</option><option>Ongoing support</option><option>Something else</option>
+  </select></label>
+  <label for="ms">About the project<textarea id="ms" name="message" placeholder="What you want to build or fix, who will use it, and any timeline"></textarea></label>
+  <p class="err" id="er" role="alert"></p>
+  <button class="btn grad" type="submit" id="send">Send enquiry</button>
+  <div class="ok" id="ok" role="status"></div>
+  <div class="done" id="done" aria-live="polite">
+   <strong id="whyT">We couldn't send it from here</strong>
+   <p class="small" style="margin:6px 0 0" id="whyText">Please email it to marketingTeam@RizovateSolutions.com instead. Open it in your mail app, or copy the text.</p>
+   <pre id="out"></pre>
+   <div class="acts"><a class="btn" id="mail" href="#">Open in mail app</a><button class="btn ghost" type="button" id="cp">Copy text</button></div>
+  </div>
+ </form>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+ <div class="fcols">
+  <div>
+   <a class="brand" href="#top" style="margin-bottom:14px"><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" rx="8" fill="url(#lg)"/><path d="M11 24V10h6.2c3 0 4.8 1.7 4.8 4.2 0 2-1.1 3.4-3 3.9L23 24h-3.4l-3.3-5.6H14V24z M14 15.9h3c1.3 0 2-.6 2-1.7s-.7-1.7-2-1.7h-3z" fill="#fff"/><circle cx="25.5" cy="24" r="2.2" fill="#2ee6c5"/></svg>Rizovate Solutions</a>
+   <p class="small">Software and IT services from Delhi: Salesforce, custom web and mobile apps, AI solutions, integrations and cloud.</p>
+   <p class="small" style="margin:0">marketingTeam@RizovateSolutions.com</p>
+  </div>
+  <div><h4>Services</h4><div id="footSvc"></div></div>
+  <div><h4>Company</h4><a href="#about">About</a><a href="#why">Why Rizovate</a><a href="#process">How we work</a><a href="#careers">Careers</a></div>
+  <div><h4>Explore</h4><a href="#solutions">Solutions</a><a href="#salesforce">Salesforce clouds</a><a href="#industries">Industries</a><a href="#tech">Technology</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>
+ </div>
+ <div class="fbase">
+  <span>© <span id="yr">2026</span> Rizovate Solutions Private Limited, Delhi, India. CIN U62099DL2024PTC424855</span>
+  <span>Salesforce is a trademark of Salesforce, Inc. Rizovate is an independent company.</span>
+ </div>
+</div></footer>
+
+<a class="help" href="#contact" aria-label="How can we help? Go to contact form"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>How can we help?</span></a>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- generated glowing art ---------- */
+let uid=0;
+function rnd(seed){let s=seed;return()=>{s=(s*16807)%2147483647;return(s-1)/2147483646}}
+function frame(a,b,inner,seed){
+ const id='g'+(++uid),r=rnd(seed||7);
+ let stars='';for(let i=0;i<70;i++){stars+=`<circle cx="${(r()*600).toFixed(1)}" cy="${(r()*400).toFixed(1)}" r="${(r()*1.4+.3).toFixed(2)}" fill="#fff" opacity="${(r()*.6+.15).toFixed(2)}"/>`}
+ return `<svg class="art" viewBox="0 0 600 400" role="img" aria-hidden="true"><defs>
+ <radialGradient id="${id}b" cx="60%" cy="45%" r="75%"><stop offset="0" stop-color="${a}" stop-opacity=".55"/><stop offset=".55" stop-color="${b}" stop-opacity=".25"/><stop offset="1" stop-color="#05070d"/></radialGradient>
+ <filter id="${id}f" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="${id}s"><feGaussianBlur stdDeviation="18"/></filter>
+ <linearGradient id="${id}l" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>
+ <rect width="600" height="400" fill="#05070d"/><rect width="600" height="400" fill="url(#${id}b)"/>
+ <g opacity=".18" stroke="${a}" stroke-width=".6">${Array.from({length:13},(_,i)=>`<path d="M${i*50} 0V400"/>`).join('')}${Array.from({length:9},(_,i)=>`<path d="M0 ${i*50}H600"/>`).join('')}</g>
+ ${stars}${inner(id,a,b,r)}</svg>`}
+
+const ART={
+ chip:(a,b,s)=>frame(a,b,(id,a,b,r)=>{let t='';for(let i=0;i<22;i++){const ang=i/22*Math.PI*2,x1=300+Math.cos(ang)*62,y1=200+Math.sin(ang)*62,l=70+r()*90,x2=300+Math.cos(ang)*(62+l),y2=200+Math.sin(ang)*(62+l),k=r()>.5;
+  t+=`<path d="M${x1.toFixed(0)} ${y1.toFixed(0)}L${(k?x2:x1+(x2-x1)*.6).toFixed(0)} ${(k?y1+(y2-y1)*.6:y2).toFixed(0)}L${x2.toFixed(0)} ${y2.toFixed(0)}" fill="none" stroke="url(#${id}l)" stroke-width="1.6"/><circle cx="${x2.toFixed(0)}" cy="${y2.toFixed(0)}" r="3.5" fill="${a}"/>`}
+  return `<circle cx="300" cy="200" r="120" fill="${a}" opacity=".35" filter="url(#${id}s)"/><g filter="url(#${id}f)">${t}<circle cx="300" cy="200" r="104" fill="none" stroke="${a}" stroke-width="1.2" stroke-dasharray="3 7"/><circle cx="300" cy="200" r="132" fill="none" stroke="${b}" stroke-width="1" opacity=".7"/>
+  <rect x="246" y="146" width="108" height="108" rx="14" fill="#0a1430" stroke="${a}" stroke-width="3"/>${[0,1,2,3,4].map(i=>`<path d="M${258+i*21} 146v-12M${258+i*21} 254v12M246 ${158+i*21}h-12M354 ${158+i*21}h12" stroke="${a}" stroke-width="3"/>`).join('')}
+  <text x="300" y="214" text-anchor="middle" font-family="Sora,sans-serif" font-weight="600" font-size="40" fill="#fff">AI</text></g>`},s),
+ cloud:(a,b,s)=>frame(a,b,(id,a,b,r)=>`<circle cx="300" cy="210" r="140" fill="${a}" opacity=".25" filter="url(#${id}s)"/>
+  <g filter="url(#${id}f)" fill="none"><circle cx="300" cy="200" r="150" stroke="${a}" stroke-dasharray="2 9" stroke-width="2" opacity=".8"/><circle cx="300" cy="200" r="176" stroke="${b}" stroke-width="1" opacity=".5"/>
+  <path d="M215 255h170a50 50 0 0 0 6-99.6A70 70 0 0 0 256 148a52 52 0 0 0-41 107z" fill="#0b1a3c" fill-opacity=".85" stroke="url(#${id}l)" stroke-width="4"/>
+  <path d="M278 238v-62m0 0-16 16m16-16 16 16M322 176v62m0 0-16-16m16 16 16-16" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+  <g transform="translate(140 120)"><circle r="22" stroke="${a}" stroke-width="2"/><rect x="-8" y="-3" width="16" height="13" rx="2" stroke="#fff" stroke-width="2"/><path d="M-5-3v-4a5 5 0 0 1 10 0v4" stroke="#fff" stroke-width="2"/></g>
+  <g transform="translate(466 110)"><circle r="22" stroke="${b}" stroke-width="2"/>${[0,1,2].map(i=>`<rect x="-10" y="${-9+i*7}" width="20" height="4" rx="2" fill="#fff"/>`).join('')}</g>
+  <g transform="translate(470 300)"><circle r="22" stroke="${a}" stroke-width="2"/><path d="M-10 6l7-8 6 5 8-10" stroke="#fff" stroke-width="2"/></g></g>`,s),
+ network:(a,b,s,label)=>frame(a,b,(id,a,b,r)=>{const n=[];for(let i=0;i<16;i++){const ang=r()*Math.PI*2,d=80+r()*150;n.push([300+Math.cos(ang)*d*1.25,200+Math.sin(ang)*d*.8])}
+  let e='';n.forEach((p,i)=>{e+=`<path d="M300 200L${p[0].toFixed(0)} ${p[1].toFixed(0)}" stroke="${a}" stroke-width="1" opacity=".55"/>`;const q=n[(i+3)%n.length];e+=`<path d="M${p[0].toFixed(0)} ${p[1].toFixed(0)}L${q[0].toFixed(0)} ${q[1].toFixed(0)}" stroke="${b}" stroke-width=".8" opacity=".45"/>`});
+  return `<circle cx="300" cy="200" r="110" fill="${a}" opacity=".3" filter="url(#${id}s)"/><g filter="url(#${id}f)">${e}${n.map((p,i)=>`<circle cx="${p[0].toFixed(0)}" cy="${p[1].toFixed(0)}" r="${i%4?5:13}" fill="${i%4?a:'#0b1a3c'}" stroke="${i%4?'none':b}" stroke-width="2"/>${i%4?'':`<path d="M${(p[0]-5).toFixed(0)} ${p[1].toFixed(0)}h10M${p[0].toFixed(0)} ${(p[1]-5).toFixed(0)}v10" stroke="#fff" stroke-width="2"/>`}`).join('')}
+  <circle cx="300" cy="200" r="46" fill="#0b1a3c" stroke="url(#${id}l)" stroke-width="4"/><text x="300" y="${label&&label.length>3?207:212}" text-anchor="middle" font-family="Sora,sans-serif" font-weight="600" font-size="${label&&label.length>3?18:30}" fill="#fff">${label||'CRM'}</text></g>`},s),
+ voice:(a,b,s)=>frame(a,b,(id,a,b,r)=>{let w='';for(let i=0;i<34;i++){const h=10+Math.abs(Math.sin(i*.55))*90*(.4+r()*.6);w+=`<rect x="${150+i*9}" y="${(200-h/2).toFixed(0)}" width="4.5" height="${h.toFixed(0)}" rx="2.2" fill="url(#${id}l)"/>`}
+  return `<ellipse cx="300" cy="200" rx="200" ry="90" fill="${b}" opacity=".3" filter="url(#${id}s)"/><g filter="url(#${id}f)">${w}
+  <g transform="translate(78 140)"><rect width="64" height="120" rx="12" fill="#0b1a3c" stroke="${a}" stroke-width="3"/><path d="M22 48c0-5 3-7 6-7l4 7-3 3c2 4 4 7 8 9l3-3 7 4c0 3-2 6-7 6-10 0-18-9-18-19z" fill="#fff"/></g>
+  <g transform="translate(470 120)"><rect width="96" height="160" rx="10" fill="#0b1a3c" stroke="${b}" stroke-width="3"/>${[0,1,2,3].map(i=>`<rect x="14" y="${22+i*22}" width="${[60,68,48,62][i]}" height="7" rx="3.5" fill="#fff" opacity=".8"/>`).join('')}<rect x="14" y="118" width="58" height="22" rx="6" fill="${a}"/></g></g>`},s),
+ portal:(a,b,s)=>frame(a,b,(id,a,b,r)=>`<rect x="120" y="70" width="360" height="260" rx="16" fill="${a}" opacity=".25" filter="url(#${id}s)"/><g filter="url(#${id}f)">
+  <rect x="110" y="62" width="380" height="270" rx="14" fill="#0a1430" stroke="url(#${id}l)" stroke-width="3"/><path d="M110 98h380" stroke="${a}" stroke-width="2"/>${[0,1,2].map(i=>`<circle cx="${132+i*18}" cy="80" r="5" fill="${[a,b,'#fff'][i]}"/>`).join('')}
+  <rect x="130" y="116" width="90" height="196" rx="8" fill="#0f1d44"/>${[0,1,2,3,4].map(i=>`<rect x="144" y="${134+i*30}" width="${i?56:64}" height="8" rx="4" fill="${i?'#5b6a90':a}"/>`).join('')}
+  <rect x="236" y="116" width="114" height="74" rx="8" fill="#0f1d44" stroke="${a}"/><text x="252" y="162" font-family="Sora,sans-serif" font-weight="600" font-size="24" fill="#fff">1,284</text>
+  <rect x="362" y="116" width="110" height="74" rx="8" fill="#0f1d44" stroke="${b}"/><path d="M374 172l22-20 18 10 24-26 24 12" fill="none" stroke="${b}" stroke-width="3"/>
+  <rect x="236" y="204" width="236" height="108" rx="8" fill="#0f1d44"/>${[0,1,2,3,4,5,6].map(i=>{const h=[40,66,52,84,70,92,78][i];return `<rect x="${254+i*30}" y="${296-h}" width="18" height="${h}" rx="3" fill="${i==5?b:a}"/>`}).join('')}</g>`,s),
+ chat:(a,b,s,o={})=>frame(a,b,(id,a,b,r)=>{const m=o.m||[["Order status?",0],["Shipped today, arrives Friday",1],["Thank you!",0]],hd=o.h||"";
+  let y=hd?92:86,body='';m.forEach(([t,me])=>{const words=t.split(' '),lines=[];let cur='';words.forEach(w=>{if((cur+' '+w).trim().length>17){lines.push(cur.trim());cur=w}else cur+=' '+w});lines.push(cur.trim());
+   const h=16+lines.length*17,w=Math.min(150,24+Math.max(...lines.map(l=>l.length))*7.2),x=me?382-w:218;
+   body+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="13" fill="${me?a:'#16244c'}"/>`+lines.map((l,i)=>`<text x="${x+12}" y="${y+22+i*17}" font-size="12.5" fill="${me?'#05070d':'#fff'}">${l}</text>`).join('');y+=h+12});
+  return `<circle cx="300" cy="200" r="130" fill="${a}" opacity=".28" filter="url(#${id}s)"/><g filter="url(#${id}f)" font-family="Sora,sans-serif">
+  <rect x="200" y="40" width="200" height="320" rx="28" fill="#0a1430" stroke="url(#${id}l)" stroke-width="3"/>
+  ${hd?`<rect x="200" y="40" width="200" height="40" rx="28" fill="${a}" opacity=".9"/><rect x="200" y="62" width="200" height="18" fill="${a}" opacity=".9"/><circle cx="226" cy="61" r="9" fill="#fff"/><text x="242" y="66" font-size="13" font-weight="600" fill="#05070d">${hd}</text>`:''}
+  ${body}
+  <g transform="translate(110 150)"><circle r="34" fill="#0b1a3c" stroke="${a}" stroke-width="2"/>${o.l?`<text y="6" text-anchor="middle" font-size="${o.l.length>3?12:17}" font-weight="700" fill="#fff">${o.l}</text>`:`<path d="M-14-6h28M-14 4h20" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`}</g>
+  <g transform="translate(490 250)"><circle r="34" fill="#0b1a3c" stroke="${b}" stroke-width="2"/>${o.rl?`<text y="6" text-anchor="middle" font-size="${o.rl.length>3?12:17}" font-weight="700" fill="#fff">${o.rl}</text>`:`<rect x="-14" y="-12" width="28" height="22" rx="3" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M-6 16h12" stroke="#fff" stroke-width="2.5"/>`}</g>
+  <path d="M144 150h56M400 250h56" stroke="${a}" stroke-width="2" stroke-dasharray="4 6"/></g>`},s),
+ funnel:(a,b,s)=>frame(a,b,(id,a,b,r)=>{const st=[["Leads",1],["Qualified",.78],["Proposal",.56],["Won",.36]];
+  return `<circle cx="260" cy="200" r="130" fill="${a}" opacity=".28" filter="url(#${id}s)"/><g filter="url(#${id}f)" font-family="Sora,sans-serif">${st.map(([t,k],i)=>{const w=300*k,x=260-w/2,y=70+i*68;return `<rect x="${x}" y="${y}" width="${w}" height="54" rx="10" fill="${i==3?b:'#0b1a3c'}" stroke="${a}" stroke-width="2.5"/><text x="260" y="${y+33}" text-anchor="middle" font-size="15" font-weight="600" fill="#fff">${t}</text>`}).join('')}
+  <g transform="translate(470 120)"><rect width="100" height="160" rx="10" fill="#0a1430" stroke="${b}" stroke-width="2.5"/><text x="14" y="36" font-size="12" fill="#a7b0c6">Forecast</text><text x="14" y="66" font-size="24" font-weight="700" fill="#fff">+38%</text><path d="M14 140l18-22 16 10 20-30 18 12" fill="none" stroke="${b}" stroke-width="3"/></g></g>`},s),
+ cases:(a,b,s)=>frame(a,b,(id,a,b,r)=>{const rows=[["Case 01042","Resolved",b],["Case 01043","In progress",a],["Case 01044","New","#ffb547"],["Case 01045","Escalated","#ff4fa3"]];
+  return `<circle cx="300" cy="200" r="140" fill="${a}" opacity=".26" filter="url(#${id}s)"/><g filter="url(#${id}f)" font-family="Sora,sans-serif"><rect x="150" y="56" width="300" height="290" rx="14" fill="#0a1430" stroke="url(#${id}l)" stroke-width="3"/><text x="172" y="90" font-size="15" font-weight="600" fill="#fff">Service console</text>
+  ${rows.map(([c,t,col],i)=>`<rect x="168" y="${108+i*56}" width="264" height="44" rx="8" fill="#101c40"/><circle cx="188" cy="${130+i*56}" r="6" fill="${col}"/><text x="204" y="${135+i*56}" font-size="13" fill="#fff">${c}</text><rect x="330" y="${118+i*56}" width="88" height="24" rx="12" fill="${col}" opacity=".9"/><text x="374" y="${135+i*56}" text-anchor="middle" font-size="11" font-weight="600" fill="#05070d">${t}</text>`).join('')}
+  <g transform="translate(90 200)"><circle r="36" fill="#0b1a3c" stroke="${a}" stroke-width="2"/><path d="M-16 4a16 16 0 0 1 32 0v8h-8v-10M-16 4v8h8v-10" fill="none" stroke="#fff" stroke-width="2.5"/></g></g>`},s),
+ journey:(a,b,s)=>frame(a,b,(id,a,b,r)=>{const n=[[90,200,"Sign up"],[220,110,"Email"],[220,290,"SMS"],[360,200,"Offer"],[500,200,"Buy"]];
+  return `<ellipse cx="300" cy="200" rx="230" ry="110" fill="${a}" opacity=".25" filter="url(#${id}s)"/><g filter="url(#${id}f)" font-family="Sora,sans-serif"><g fill="none" stroke="url(#${id}l)" stroke-width="3"><path d="M90 200C150 200 160 110 220 110M90 200C150 200 160 290 220 290M220 110C290 110 300 200 360 200M220 290C290 290 300 200 360 200M360 200H500"/></g>
+  ${n.map(([x,y,t],i)=>`<circle cx="${x}" cy="${y}" r="${i==4?36:30}" fill="${i==4?b:'#0b1a3c'}" stroke="${i==4?'#fff':a}" stroke-width="2.5"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="12" font-weight="600" fill="#fff">${t}</text>`).join('')}</g>`},s)
+};
+
+/* ---------- hero globe (dotted world map) ---------- */
+const cv=$('globe'),cx=cv.getContext('2d');
+const LAND="9m7t9m609k5b9k889j7j9i5q9i8o9i6v9hcp9h7z9g7a9f5h9f8e9fbb9f6l9e7p9efc9eam9e8t9d709d589d859dfs9c6c9c7g9b5n9b8k9b6r9a7v9a629976995d998a99fx996i987m98f998dg988q9840976x978197fo964f967c96ez96hw965j96d6968g96g3963q957r95ff958w9473948794fu943h934l937i93f5938m93g9927x92fk923792go927992ew91ht915g91d3918d91g0913n91e791h4914r917o91fb90i890gf9042906z90em9056908390fq8zdx8zgu8z4h8z7e8zf18zhy8z5l8z8j8zg68z3t8yed8y7u8yfh8yie8y618y1b8ygl8y488y758yes8xhp8x5c8x898xfw8x3j8xit8xh08x4n8x7k8xf78wi48w5r8w118w8o8wgb8w3y8wbl8wei8whg8w808wfn8wik8w678wdu8v1h8vgr8v4e8vjo8v7b8vey8vhv8v8f8vg28v3p8vbc8viz8ve98v1w8vh68u4t8u7q8ufd8u308uia8u5x8udk8u178ugh8ubr8ueo8u2b8uhl8u858tfs8t3f8tb28tip8te08t1n8tgx8tju8t7h8tf48t2r8ti18tdb8t0y8tg88tbi8tj58sef8s228shc8s4z8s7w8sfj8s368sig8s638sdq8s1d8sgn8s4a8sbx8sjk8s778seu8s2h8shr8s5e8rd18rfy8r3l8rb88riv8r1s8rh28r4p8rjz8r7m8rfa8r2x8ri78rdh8r148rge8r418rbo8qjb8qel8q288qhi8q558qcs8q828qfp8q3c8qaz8qim8q698qdw8q1j8qgt8q4g8qc38qjq8q7d8qf08q2n8qhx8pd78pg48p3r8pbe8pj18peb8p1y8ph88p4v8pci8p058p7s8pff8p328pic8p5z8pdm8p198pgj8p468pbu8ojh8o748oer8o2e8oho8ocy8ofv8o3i8ob58ois8o6f8oe28o1p8ogz8o4m8ojw8o7j8of68o2t8oi38ndd8n108nga8n3x8nbk8nj78neh8n248nhe8n518nco8n0b8nfl8n388nav8nii8n658nds8n1f8n928ngp8n4c8njm8n798mew8m2j8mht8md38m0r8mg18m3o8miy8me88m1v8mh58m4s8mcf8m7p8mfc8m2z8mi98m5w8mdj8m168m8t8mgg8l438lbq8ljd8len8l2a8lhk8lcu8lfr8l3e8lb18lio8l6b8ldy8l1l8lgv8l4i8lc58ljs8l7f8lf28l2p8lhz8kd98kg68k3t8kbg8kj38ked8k208khb8k4y8kcl8kfi8k358kas8kif8k628kdp8k1c8k8z8kgm8k498kbw8kjj8k768ket8j2g8jhq8jd08jfx8j3k8jiu8je48j1r8jh18j4o8jcb8j7l8jf88j2v8jai8ji58jdf8j128jgc8j3z8jbm8jj98iej8i268ihg8icq8ifn8i3a8iax8iik8i688idv8i1i8igs8i4f8ic28ijp8i7c8iez8i2m8ihw8id68ig38h3q8hbd8hj08hea8h1x8hh78h4u8hch8hfe8h318hao8hib8hdl8h188hgi8h458hbs8hjf8hep8h2c8hhm8hcw8gft8g3g8giq8ge08g1n8ggx8g4k8gc78g7h8gf58g2s8gaf8gi28g5p8gdc8g0z8gg98g3w8gbj8gj68geg8g238ghd8gcn8ffk8f378fau8fih8fdr8f1e8fgo8f4b8fby8fjl8fev8f2i8fhs8fd28ffz8f3m8fb98fiw8fe68f1t8fh38f4q8fcd8efa8e2x8eak8ei78e5u8edh8e148ege8e418ebp8ejc8eem8e298ehj8ect8efq8e3d8ein8edx8e1k8egu8e4h8dc48df18d2o8dab8dhy8dd88d0v8dg58d3s8dbf8dj28dec8d1z8dh98dcj8dfg8d338daq8did8d608ddn8d1a8dgk8d478dbu8cer8c2e8cho8ccy8cfw8c3j8ce38c1q8ch08c4n8cca8cf78c2u8cah8ci48c5r8cde8c118cgb8c3y8bei8bhf8bcp8bfm8b398baw8bij8bdt8b1g8bgq8b4d8bc08bex8b2k8bhu8bd48bg18b3o8biy8ae88ah68acg8afd8a308aan8a5x8adk8a178agh8a448abr8aeo8a2b8ahl8acv8afs8a3f8a6c8adz89gw894j89c689f3892q89ad89da89g7893u89bh89ee89hb89cl89fi893589as896389dq891d89gn894a88bx88eu88hr88d188fy883l88iv886i88e588h2884p88cc88f9882w885t88dg88gd884088bn87ek87hh87cr87fo873b876887dv871i87gs874f87c287f0872n87d787g4873r87be87j187eb86h8864v86ci86ff863286ap865z86dm861986gj864686bt86eq86hn86cx86fu863h86ir866e86e186gy864l86c885f5852s85dc85g9853w85bk85eh859r85he855185co85fl853885av856585ds85gp854c85bz85ew84d384g0843n84ba84ix846k84e784h4844r84ce84fb842y845v84di841584gf844284bp84em84hj845684ct84fr833e83io836b83dy83gv834i83c583f2832p83d983g6833t83bg83ed83ha834x83ck83fh8334836183do82gl824882bv82es825c82cz82fw823j82b682it826g82e382h1824o82cb82f8822v82ai825s82df82gc823z82bm81ej819t81hg815381cq81fn813a816781du81gr814e81c181ey81d581g2813p81bc816m81e9819j81h6814t81cg80fd8030805y80dl80gi804580bs80ep809z80hm805980cw80ft803g80b380iq806d80e080gx804k80c780f4805o7zdb7zg87z3v7zbi7z6s7zef7zhc7z4z7zcm7zfj7z367zat7z637zdq7zgn7z4a7zbx7zev7zhs7z5f7zd27zfz7z3m7zb97ziw7y6j7ye67yh37y4q7ycd7yfa7y2x7yak7y5u7ydh7yge7y417ybo7yel7y9v7yhi7y557ycs7yfp7y3c7yaz7y697ydw7ygt7y4g7yc37xf07xaa7xhx7xd77xg47x3r7xbf7x6p7xec7x9m7xh97x4w7xcj7xfg7x337xaq7x607xdn7xgk7x477xbu7xer7xa17xho7x5b7xcy7wfv7w3i7wb57wis7w6f7we27wgz7w4m7wc97wf67wag7w5q7wdd7wga7w3x7wbk7w6u7weh7w9r7whe7w517wco7wfm7w397waw7w667wdt7wgq7v4d7vc07vex7vhu7v5h7vd47vg17v3o7vbb7v6l7ve87vh57v4s7vcf7vfc7v2z7vam7v5w7vdj7vgg7v437vbq7ven7v9x7vhk7v577ucu7ufr7u3e7ub17u6b7udy7ugw7u4j7uc67uf37uad7u5n7uda7ug77u3u7ubh7uee7uhb7u4y7ucl7ufi7u357uas7u627udp7tgm7t497tbw7tet7ta37thq7t5d7td07tfx7t3k7tb77t6h7te47th17t4o7tcb7tf87t2v7tai7t5t7tdg7tgd7t407tbn7tek7thh7t547scr7sfo7s3b7say7s687sdv7sgs7s4f7sc27sez7sa97s5j7sd67sg37s3q7sbd7sea7sh77s4u7sch7sfe7s317sao7s5y7sdl7rgi7r457rbs7req7rhn7r5a7rcx7rfu7r3h7rb47re17rgy7r4l7rc87rf57raf7r5p7rdc7rg97r3w7rbj7r6t7reg7rhd7r507rcn7qfk7q377qau7q647qdr7qgo7q4b7qby7qev7qa57qhs7q5f7qd27qfz7q3m7qba7qe77qh47q4r7qce7qfb7qal7q5v7qdi7qgf7q427pbp7p6z7pem7p9w7phj7p567pct7pfq7p3d7pb07p6a7pdx7pgu7p4h7pc47pf17pab7p5l7pd87pg57p3s7pbf7pec7ph97p4w7pcj7pfh7o347oar7o617odo7ogl7o487obv7oes7oa27ohp7o5c7ocz7ofw7o3j7ob67oe37oh07o4n7oca7of77oah7o5r7ode7ogb7o3y7obl7o6v7oei7nhf7n527ncp7nfm7n397naw7n667ndt7ngr7n4e7nc17ney7na87n5i7nd57ng27n3p7nbc7ne97nh67n4t7ncg7nfd7nan7n5x7ndk7mgh7m447mbr7m717meo7m9y7mhl7m587mcv7mfs7m3f7mb27m6c7mdz7mgw7m4j7mc67mf37mad7m5o7mdb7mg87m3v7mbi7mef7mhc7m4z7mcm7lfj7l367lat7l637ldq7lgn7l4a7lbx7leu7la47l5e7ld17lfy7l3l7lb87le57lh27l4p7lcc7lf97laj7l5t7ldg7lgd7l407lbn7kel7khi7k557kfp7k3c7kaz7k697kdw7kgt7k4g7kf07kaa7k5k7kd77kg47k3r7kbe7k6o7keb7kh87k4v7kci7kff7kap7k5z7kdm7jgj7j467jeq7ja07j5a7jfu7j3h7jb57j6f7je27jgz7j4m7jc97jf67jag7j5q7jdd7jga7j3x7jbk7jeh7jhe7j517ifl7i387iav7i657ids7igp7i4c7ibz7iew7ia67i5g7id37ig07i3n7iba7ie77ih47i4r7ice7ifc7iam7i5w7idj7igg7i437ien7hhk7h577hfr7h3e7hb17hdy7hgv7h4i7hc57hf27hac7h5m7hd97hg67h3t7hbg7hed7hha7h4x7hck7hfh7h347h617hdo7hgm7h497get7ga37g5d7gd07gfx7g3k7gb77ge47gh17g4o7gcb7gf87g5s7gdf7ggc7g3z7gej7ghg7g537gfn7g3a7gax7fdu7fgr7f4e7fey7fa87fhv7f5j7fd67fg37f3q7fbd7fea7f9k7fh77f4u7fch7ffe7fao7f5y7fdl7fgi7f457fep7f9z7f597fcw7fft7e3g7eb37ee07egx7e4k7ef47e5o7edb7eg87e3v7ebi7eeg7e9q7e507ecn7efk7e377edr7ego7e4b7eev7ea57e5f7dd27dfz7d3m7db97de67dh37d4q7dcd7dfa7d5u7ddh7dge7d417del7d9v7d557dfp7d3c7ddx7dgu7d4h7df17chy7c5l7cd87cg57c3s7cbf7cec7c9m7c4w7ccj7cfg7caq7c607cdn7cgk7c477cer7ca17c5b7cfv7c3i7cb57ce27cgz7c4m7bf77b5r7bde7bgb7b3y7bei7b9s7b527bcp7bfm7b397baw7bdt7bgq7b4d7bc07bex7b5h7bd47bg17b3o7bbb7be87bh57a4s7acf7afc7a5w7adj7agh7a447abr7aeo7a9y7a587afs7a3f7adz7agw7a4j7ac67af37a5n7ada7ag77a3u7abh7aee799o794y79cl79fi793579dp79gm794979bw79et795e79d179fy793l79b879e579h2794p79cc79f979aj795t79dg79gd794079bn78ek789u785478cr78fo783b78dv78gs784f78c278ez785j78d678g3783q78eb789l784v78ci78ff78dm78gj784678bt77eq775a77fu773h77e1774l77c877f5775p77dc77g9773w77bj77eg779q775077cn77fk773777ds774c76bz76ew76ht765g76d376g0763n76ba76e7764r76ce76fb76di76gf764276bp76em769w765676fq763d76dx754h75c475f2755m75d975g6753t75ed759n754x75ck75fh75do754875bv75es755c75fw753j75e375h0744n74ca74f774de74gc743z74bm74ej749t745374cq74fn743a74du744e74c174ey745i74d574g2743p74e9749j734t73cg73fd73dk73gh734473br73eo735973ft733g73e0734k73c773f4735o73db73g8733v73ef739p724z72cm72fj72at72dq72gn724a72bx72eu72hr725e72d172fy723l72b872e672h3724q72cd72fa72ak72dh72ge724172bo72el729v725571cs71fp713c71dw714g71c371f071aa715k71d771g4713r71eb714v71ci71ff71dn71gk714771bu71er71ho715b71cy70fv703i70e2704m70c970f670ag705q70dd70ga703x70eh705170co70fl70ds704c70ex70a7705h70d46zg16z3o6ze86zh56z4s6zcf6zfc6zdj6zgg6z436zen6z9x6zhk6z576zcu6zfr6z3e6zdy6z4i6zc56zf26zac6z5m6zd96zg76y3u6yee6y9o6y4y6ycl6yfi6ydp6ygm6y496ybw6yet6ya36yhq6y5d6yd06yfx6y3k6ye46yh16y4o6ycb6yf86yai6ydf6ygc6y3z6xej6x9t6xhg6x546xcr6xfo6xdv6x4f6xc26xez6xa96x5j6xd66xg36x3q6xea6x4u6xch6xfe6xdl6xgi6x456xep6w9z6w596wcw6wft6w3g6we16w4l6wc86wf56waf6wdc6wg96w3w6weg6w9q6w506wcn6wfk6wdr6wgo6w4b6wev6wa56v5f6vd26vfz6v3m6ve66v4q6vcd6vfa6val6vdi6vgf6v426vem6v9w6v566vct6vfq6vdx6v4h6vc46vf16vab6v5l6vd86ug56u3s6uec6u9m6uh96u4w6ucj6ufg6udn6ugk6u476ues6ua26u5c6ucz6ufw6u3j6ue36u4n6uca6uf76uah6ude6ugb6u3y6tei6t9s6t526tcp6tfm6tdt6t4d6tc06tex6ta76t5h6td46tg26t3p6te96t9j6t4t6tcg6tfd6tan6tdk6tgh6t446teo6s9y6s586scv6sfs6sdz6s4j6sc66sf36sad6sda6sg76s3u6see6s9o6s4z6scm6sfj6sat6sdq6sgn6s4a6seu6sa46s5e6sd16rfy6r3l6rb86re56r4p6rcc6rf96raj6rdg6rgd6r406rek6r9u6r546rcr6rfo6rdw6r4g6rc36rf06raa6rd76rg46r3r6qbe6qeb6q9l6q4v6qci6qff6qap6qdm6qgj6q466qbt6qeq6qa06q5a6qcx6qfu6qb46qe16q4l6qc86qf56qag6qdd6qga6q3x6qbk6qeh6p9r6p516pco6pfl6pav6pds6pgp6p4c6pbz6pew6pa66p5g6pd36pg06pba6pe76p9h6p4r6pce6pfb6pal6pdi6pgf6p426pbp6pen6p9x6pcu6ofr6ob16ody6o4i6oc56of26oac6od96og66o3t6obg6oed6o9n6o4x6ock6ofh6oar6odo6ogl6o486obv6oes6oa26ocz6ofx6ob76ne46n4o6ncb6nf86nai6ndf6ngc6n3z6nbm6nej6n9t6nfn6nax6ndu6ngr6n4e6nc16ney6na86nd56ng26nbc6ne96n9j6mch6mfe6mao6mdl6mgi6m456mbs6mep6m9z6mcw6mft6mb36me06m4k6mc76mf46mae6mdb6mg86m3v6mbi6mef6m9p6mcm6mfj6mat6ldr6lgo6l4b6lev6la56l5f6ld26lfz6lb96le66l9g6lcd6lfa6lak6ldh6lge6l416lbo6lel6l9v6lfp6laz6ldw6l4g6kc36kf06kab6kd86kg56kbf6kec6k9m6kcj6kfg6kaq6kdn6kgk6k476kbu6ker6ka16kcy6kfv6kb56ke26k9c6kc96kf66kag6jdd6jga6j3x6jbk6jei6j9s6jcp6jfm6jaw6jdt6j4d6jc06jex6ja76j5h6jd46jg16j3o6jbb6je86j9i6jcf6jfc6jam6jdj6jgg6j436ibq6ien6i9x6ifs6ib26idz6i4j6ic66if36iad6ida6ig76ibh6iee6i9o6icl6ifi6ias6idp6igm6i496iet6ia36hd06hfx6hb76he46h9e6hcc6hf96haj6hdg6hgd6h406hbn6hek6h9u6hcr6hfo6hay6hdv6h4f6hc26hez6ha96h5j6hg36hbd6gea6g9k6gch6gfe6gao6gdm6ggj6g466gbt6geq6ga06gfu6gb46ge16g9b6g4l6gc86gf56gaf6gdc6gg96gbj6geg6g9q6gcn6ffk6fau6fdr6f4b6fev6fa66fg06fba6fe76f9h6fce6ffb6fal6fdi6fgf6f426fbp6fem6f9w6ffq6fb06fdx6e976e4h6ec46ef16eab6eg56e3s6ebf6eed6e9n6eck6efh6ear6egl6e486ebv6ees6ea26efw6eb66ee36e9d6eca6ef76dah6dgb6dbl6dei6d9s6dcp6dfn6dax6ddu6dgr6d4e6dey6da86dd56dg26dbc6de96d9j6dcg6dfd6dan6dgh6d446cbr6ceo6c9y6ccv6cfs6cb26cdz6c996c4k6cc76cf46cae6cg86c3v6cbi6cef6c9p6ccm6cfj6cat6c4a6cbx6ceu6ca46cd16bfy6bb86be56b9f6bcc6bf96baj6bge6bbo6bel6b9v6bcs6bfp6baz6bdw6b966b4g6bf06baa6bd76bg46bbe6beb6a9l6aci6aff6aap6a466abt6aeq6aa16acy6afv6ab56ae26a9c6ac96af66aag6aga6abk6aeh6a9r6aco6afl6aav69gp694c69bz69ew69a6695g69d369g069ba69e8699i69cf69fc69am69bq69en699x69cu69fr69b169dy6998694i68ac685m68d968g668bg68ed689n68ck68fi68as684968bw68et68a368d068fx68b768e4689e68cb68f868ai67bm67ej679t67cq67fn67ax6794674f67c267a967d667bd67ea679k67ch67fe67ao671867bs67ep679z67cw66ft66b366e0669a664k66c766f466ae665o66bj66eg669q665066cn66fk66au664b66by66a566d266b966e6669g65cd65fa65ak65bo65el659w655665ct65fq65b06597654h65ab65d865bf65ec659m65cj65fg65aq644764bu64er64a164cy64fv64b564e3649d644n64ca64f764ah645r64bl64ei649s645264cp64fm64aw644d64c064a763d463bb63e8639i63cf63fd63an63br63eo639y63cv63fs63b26399634j63ad63bh63ee629o624y62cl62fi62as6262621c624a62bx62a462d162b862e5629f62cc62f962aj62bn62ek629u625462cr62fo62ay6195614f61c261a961g461be61eb619l614v61ci61ff61ap615z61bt61a061cx61fu61b4619b614l61af605p60bj60eg609r605160co60fl60av604c60bz60a660d360ba60e7609h604r60ce60fb60al60bp60em5z9w5zct5zfq5zb05z985z4i5zc55zac5zbg5zed5z9n5z4x5zck5zfh5zar5zbv5za25zcz5zfw5zb65ye35y9d5y4n5yai5ybm5yej5y9t5y535ycq5yfn5yax5y945ygr5yc15ya85ybc5ye95y9j5y4t5ycg5yfd5yan5xbs5x9z5xcw5xft5xb35x9a5x4k5xae5xbi5xef5x9p5x4z5xcm5xfj5xat5xbx5xa45wfz5wb95we65w9g5wfa5wak5wbo5w9v5wcs5wfp5waz5w965wc35waa5wbe5web5v9m5v4w5vcj5vfg5vaq5vbu5va15v5b5vfv5vb55v9c5vag5vbk5v9r5v515vco5vfl5vav5u935ugq5uc05ua75ug15ubb5ue85u9i5ucf5uam5ubq5u9x5u575ufr5ub15u985uc55uad5tbh5tee5t9o5t4y5tcl5tfi5tas5tbw5ta35t5d5tfx5tb75t9e5tai5tbn5t9u5t545sfo5say5s955sgs5sc25sa95sbd5sea5s9k5sch5sao5sbs5s9z5s595sfu5sb45s9b5rc85raf5rbj5reg5r9q5rfk5rau5rby5ra55rfz5rb95re65r9h5ral5qbp5q9w5q565qfq5qb05q975qc45qab5qbf5qec5q9m5qaq5qbv5qa25q5c5qfw5pb65p9d5pca5pah5pbl5p9s5paw5p935pgq5pc05pa85pg25pbc5pe95p9j5oan5obr5o9y5o585ofs5ob25o995oc65oad5obi5oef5o9p5ofj5oat5obx5na45nfy5nb85n9f5ncc5naj5nbn5n9u5ncs5naz5n965ngt5nc35naa5nbe5neb5m9l5map5m5z5mbt5ma05m5a5mfu5mb45m9c5mc95mag5mbk5m9r5mco5mav5m655lbz5la65lba5l9h5lce5lal5l5w5lbq5l9x5lcu5lb15l6b5l985lgv5lc55lac5kbg5ked5k9n5kck5kfh5kar5kbv5ka35k5d5kfx5kb75k6h5k9e5kcb5kai5kbm5k9t5kcq5jax5j675jc15ja85jbd5jea5j9k5jch5jao5j5y5jbs5j9z5jb35j6d5j9a5jc75iae5ibi5i9p5icn5ifk5iau5i645iby5ia55i5f5ib95i6j5i9g5icd5iak5i5u5ibo5i9v5hcs5haz5h695hc45hab5hbf5hec5h9m5hcj5haq5h605hbu5ha15hb55h6f5h9c5hgz5gc95gag5g5r5gbl5gei5g9s5gcp5gaw5g665gc05ga75g5h5gbb5g6l5g9i5gcf5gam5g5w5fbq5f9y5fb25f6c5fc65fad5fbh5f9o5fcl5fas5f625fbw5fa35fb85e6i5e9f5ecc5eaj5e5t5ebn5e9u5ecr5eay5e685egs5ec25ea95ebd5e6n5e9k5eci5eap5e5z5dgj5dbt5da05db45d6e5dgy5dc85daf5d5p5dbj5deg5d9q5dcn5dfk5dau5d645dbz5da65cba5c6k5c9h5cce5cal5c5v5cbp5c9w5cb05c6a5cc45cab5cbg5c6q5c9n5cck5bar5b615bbv5bb65b6g5bca5bah5b5r5bbl5b6w5b9t5bfn5bax5b675bc15abc5a6m5a9j5acg5afd5aan5a5x5agh5abr5a715ab35a6d5ac75aae5abi5a6s59cm59at596359bx59b8596i59cd59ak595u59ge59bo596y59fp59az596958c358be586o58ci58ff58ap585z58gk58bu587458b5586f58c9585q58bk576u57av576557bz57bb576l57cf57am575w57gg57bq577057b1566b56c556bg566r56cl56fi56as566256bw567656b7566h56cb565s55gc55bm556w55fn55ay556855c255bd556n55ch55ao555y55gi55bs557254b3546d54c8545p54g954bj546t54fk54au546454by54b9546j54h354cd53ak535u53gf53bp536z53b0536a53c453g553bf536p53aq536053gk53bu537452b6526g52ca525r52gb52bl526v52fm52aw526652gq52c052bb526m51an515x51gh51br517151b2516c51gw51c6515n51g751bh516r51fi51at516351bx50b8506i50cc50aj505t50gd50bn506x50fo50ay506850c3505k50g450be506o4zap4z5z4zbt4z734zb44z6e4zc84z5p4zga4zbk4z6u4zhe4zfl4zav4z654ybz4y794yba4y6k4yal4y5v4ygf4ybp4y6z4yfr4yb14y6b4yc54y7f4y5m4yg64xbg4x6q4xha4xar4x614xbv4x754xb64x6h4xcb4x5s4xgc4xbm4x6w4xhg4xfn4xax4w674wgr4wc14w7b4wbc4w6m4wao4w5y4wbs4w724whm4wft4wb34w6d4wc74w7h4w5o4vg84vbi4v6s4vat4v634vgn4vby4v784vhs4vb94v6j4vak4v5u4vge4vbo4v6y4ufp4uaz4u694uc34u7d4u5k4ug54ubf4u6p4uaq4u604ubu4u744uho4ufv4ub54u6f4u7j4t5q4tbk4t6u4thf4taw4t664tc04t7a4thu4tbb4t6l4t7p4tam4t5w4tgg4tbq4t704shk4sfr4sb14s6c4sc64s7g4si04s5n4sbh4s6r4s7v4sas4s624sbw4s764shq4sb74s6h4r7l4r5t4rbn4r6x4ray4r684rgs4rc24r7c4rhw4r5j4rbd4r6n4r7r4rao4r5y4qbt4q734qhn4qfu4qb44q6e4q7i4qi24q5p4qbj4q6t4q7x4qau4q644qgo4qby4q784qhs4qba4p6k4p7o4p5v4pbp4p6z4pb04p6a4pc44p7e4phy4p5l4pbf4p6p4p7u4par4pie4p614obv4o754ohp4ob64o6g4o7k4oi44o5r4obl4o6v4o7z4oaw4o674oc14o7b4ohv4nbc4n6m4n7q4n5x4nbr4n714nb24n6c4n7g4ni14n5o4nbi4n6s4n7w4mat4m634mbx4m774mhr4mfy4mb84m6i4m7m4m5t4mbo4m6y4m824maz4m694mc34m7d4lhx4lg44lbe4l6o4l7s4l5z4lbt4l734lb54l6f4l7j4li34l5q4lga4lbk4l6u4k7y4kav4k654kbz4k794kht4kba4k6k4k7p4k5w4kbq4k704kb14k6b4jc54j7f4j5m4jbg4j6q4j7u4jar4j624jgm4jbw4j764jb74j6h4jh14j7l4ji54j5s4ibm4i6w4i804iax4i674ic14i7b4ihw4ibd4i6n4i7r4i5y4ibs4i724ib34h6d4hgx4h7h4h5o4hbj4h6t4h7x4hau4h644hgo4hby4h784hb94hiw4h6j4h7n4hi74g5u4gbo4g6y4gb04g6a4gc44g7e4gbf4g6p4g7t4g604gbu4g744fb54f6f4f7k4f5r4fbl4f6v4f7z4faw4f664fc04f7a4fbb4f6l4e7p4e5x4ebr4e714eb24e6c4ec64e7g4ebh4e6r4e7v4eas4e624ebw4d764db84d6i4d7m4d5t4dbn4d6x4day4d684dc24d7c4dhw4dbe4c6o4c7s4c5z4cbt4c734cb44c6e4cc84c7i4cbj4c6t4chd4cav4b654bbz4b794bba4b6k4b7o4b5v4bbp4b6z4bhj4bb04b6a4bc54b7f4ahz4abg4a6q4aha4a7u4aar4a614abv4a754ab64a6g4a7k4a5s4abm4a6w49hg49cq49ax496749c1497b49bc496m497q495x49br497149b3496d48c7487h48bi486s48hc48at486348bx487748b9486j48h3487n485u47bo476y47hi47cs47az476947c3477d47hx47be476o47h8477t47aq476047bu477446b5466f46gz46c9467j46bk466u46he46co46av466546c0467a46bb466l46h5457p455w45bq457045b1456b45c5457f45hz45bh456r45hb45as456245bw447644b7446h44h1447l44bm446w44hh44cr44ay446844c2447c44hw43bd436n43h743ch437r43ao435y43bs437243hm43b4436e43gy437i43i243bj436t43hd43cn42au426442by427842b9426j42h3427o42bp426z42hj42b0426a42gu42c4427e41hy41bf416p41h941cj417t41aq41bv417541hp41b6416g41h041jx417k41i441bl406v40hf40cp40aw406640c0407a40hu40bc406m40h6407q40br407140hl3zb23z6c3zgw3z7g3zi03zbh3z6r3zhc3zcm3zat3zbx3z773zhr3zb83z6i3zh23z7m3ybn3y6x3yhh3yaz3y693ygt3y7d3yhx3ybe3y6o3yh83yci3y7s3ybt3x733xhn3xb43x6e3xgy3x7j3xi33xbk3x6u3xhe3xco3xav3x653x793xht3wba3w6k3wh43w7o3wbq3w703whk3wb13w6b3wgv3w7f3whz3wbg3w6q3wha3wck3var3vgl3vbv3v753vhp3vb73v6h3vh13v7l3vi53vbm3v6w3vhg3vax3v673vgr3u7b3uhv3ubc3u6m3uh73uch3ugi3ubs3u723uhm3ub33u6d3ugx3u7h3ui13tbi3t6s3thc3tcm3tau3tgo3tby3t783ths3tb93t6j3th33t7n3ti73tge3tbo3t6y3shi3saz3s693sgt3s7e3shy3sbf3s6p3sh93scj3sgk3sbu3s743sho3sb53s6f3rgz3r7j3ri33rbl3r6v3rhf3raw3r663rgq3r7a3rhu3rbb3r6l3rh53rcf3qi93qgg3qbq3q703qhk3qb23q6c3qgw3q7g3qi03qbh3q6r3qhb3qcl3qgm3qbw3p763phq3pb73p6h3ph23pi63pgd3pbn3p6x3phh3pay3p683pgs3p7c3phw3obd3o6n3oh73och3oic3ogj3obt3o733ohn3ob43o6e3ogy3oi23obj3o6t3nhd3nau3n643ngo3n793nht3nba3n6k3nh43ni83ngf3nbp3n6z3nhj3nb03m6a3mgu3mhy3mbg3m6q3mha3mck3mie3mgl3mbv3m753mhp3mb63m6g3mh03li43lbl3l6v3lhf3lax3l673lgr3l7b3lhv3lbc3l6m3lh63lia3kgh3kbr3k713khl3kb23k6c3kgx3ki13kbi3k6s3khc3kig3k633kgn3k773jhr3jb83j6i3jh23ji73jge3jbo3j6y3jhi3jaz3j693jgt3jhx3ibe3i6o3ih83iic3igj3ibt3i743iho3ib53i6f3igz3ii33ibk3i6u3hhe3hav3hii3h653hgp3h793hht3hbb3h6l3hh53hi93hgg3hbq3h703hhk3gb13g6b3ggv3ghz3gbg3g6q3gha3gif3ggm3g763ghq3gb73g6h3fh13fi53fbm3f6w3fhg3fax3f673fgs3fhw3fbd3f6n3fh73eib3egi3ebs3e723ehm3eb33e6d3egx3ei23ebj3e6t3ehd3eih3e643dgo3d783dhs3db93d6j3dh33di73dge3dbo3d6z3dhj3db03d6a3dgu3chy3cbf3c6p3ch93cid3cgk3c743cho3cb63c6g3ch03ci43bbl3b6v3bhf3b663bgq3bhu3bbb3b6l3bh53bia3bgh3a713ahl3ab23a6c3agw3ai03abh3a6r3ahb3aif3a623agn39hr39b8396i39h239i639bn396x39hh396839gs39hx38be386o38ic38gj387338hn38b4386e38gy38i238bj376u376537gp37ht37ba376k37i8376z36hj36b1366b36gv36hz36bg366q36ie366136gl36hp35b6356g35i5356w356735gr35hv34bc346m34ia34gi34b3346d34i1336s336333hs336j33i7336y326932hx326p32id3260316f31i3316631hu306l30i9306b30i02z6r2z622z6h2zi52y682yjp2yhw2y6n2yib2y5y2x6e2xi22x6t2x642w6k2wi82w6a2vjr2vhy2v6p2v612v6g2ui42u662t6c2tjt2s632s6i2r692r5z2qi32q652pjm2pi92p6b2o612ni52n672m6d2l642ljl2k6a2j602jjh2i662i5w2hje2g622gja2f682f5z2d652d5v2c6a2b612a672adu2a5x2863285u26602565245w2362215y20641y6a";
+const D=Math.PI/180,P=[];
+for(let i=0;i<LAND.length;i+=4){P.push([(parseInt(LAND.slice(i,i+2),36)-180)/2*D,(parseInt(LAND.slice(i+2,i+4),36)-360)/2*D])}
+const city={Delhi:[28.6,77.2],London:[51.5,-.1],NewYork:[40.7,-74],Dubai:[25.2,55.3],Singapore:[1.35,103.8],Frankfurt:[50.1,8.7],Sydney:[-33.9,151.2],Toronto:[43.7,-79.4]};
+const routes=[["Delhi","London"],["Delhi","Dubai"],["Delhi","Singapore"],["Delhi","Frankfurt"],["Delhi","NewYork"],["Delhi","Sydney"],["London","Toronto"]];
+const RC=['#9b6bff','#2ee6c5','#ff4fa3','#3b9bff','#9b6bff','#2ee6c5','#ff4fa3'];
+let rot=-62*D;const tilt=16*D,ct=Math.cos(tilt),st=Math.sin(tilt);
+function pj(lat,lon,R,ox,oy){const cl=Math.cos(lat),x=cl*Math.sin(lon+rot),y=Math.sin(lat),z=cl*Math.cos(lon+rot);const y2=y*ct-z*st,z2=y*st+z*ct;return[ox+x*R,oy-y2*R,z2]}
+function slerp(a,b,t){const v=(la,lo)=>[Math.cos(la)*Math.cos(lo),Math.cos(la)*Math.sin(lo),Math.sin(la)];const A=v(a[0]*D,a[1]*D),B=v(b[0]*D,b[1]*D);
+ const w=Math.acos(Math.min(1,A[0]*B[0]+A[1]*B[1]+A[2]*B[2])),s1=Math.sin((1-t)*w)/Math.sin(w),s2=Math.sin(t*w)/Math.sin(w);const p=[A[0]*s1+B[0]*s2,A[1]*s1+B[1]*s2,A[2]*s1+B[2]*s2];return[Math.asin(p[2]),Math.atan2(p[1],p[0]),Math.sin(Math.PI*t)]}
+let tick=0;
+function draw(){
+ const dpr=Math.min(2,devicePixelRatio||1),W=cv.clientWidth,H=cv.clientHeight;if(!W||!H)return;
+ if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
+ cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);
+ const R=Math.min(W*.34,H*.29),ox=W*.5,oy=Math.min(H*.5,R*1.6+40);
+ const g=cx.createRadialGradient(ox-R*.3,oy-R*.3,R*.1,ox,oy,R*1.25);g.addColorStop(0,'rgba(40,110,255,.30)');g.addColorStop(.75,'rgba(30,70,180,.10)');g.addColorStop(1,'rgba(0,0,0,0)');
+ cx.fillStyle=g;cx.beginPath();cx.arc(ox,oy,R*1.25,0,7);cx.fill();
+ cx.fillStyle='rgba(8,18,45,.55)';cx.beginPath();cx.arc(ox,oy,R,0,7);cx.fill();
+ cx.strokeStyle='rgba(90,170,255,.6)';cx.lineWidth=1.2;cx.beginPath();cx.arc(ox,oy,R,0,7);cx.stroke();
+ /* graticule */
+ cx.lineWidth=.6;cx.strokeStyle='rgba(90,150,255,.14)';
+ for(let la=-60;la<=60;la+=30){cx.beginPath();let pen=false;for(let lo=-180;lo<=180;lo+=4){const q=pj(la*D,lo*D,R,ox,oy);if(q[2]>0){pen?cx.lineTo(q[0],q[1]):cx.moveTo(q[0],q[1]);pen=true}else pen=false}cx.stroke()}
+ for(let lo=-180;lo<180;lo+=30){cx.beginPath();let pen=false;for(let la=-90;la<=90;la+=4){const q=pj(la*D,lo*D,R,ox,oy);if(q[2]>0){pen?cx.lineTo(q[0],q[1]):cx.moveTo(q[0],q[1]);pen=true}else pen=false}cx.stroke()}
+ /* land dots */
+ const sz=Math.max(1.3,R/170);
+ for(const [la,lo] of P){const q=pj(la,lo,R,ox,oy);if(q[2]>0){cx.fillStyle=`rgba(${150+60*q[2]|0},${200+40*q[2]|0},255,${.35+.65*q[2]})`;cx.fillRect(q[0]-sz/2,q[1]-sz/2,sz,sz)}}
+ /* routes */
+ routes.forEach(([a,b],k)=>{const A=city[a],B=city[b];cx.strokeStyle=RC[k];cx.lineWidth=1.6;cx.beginPath();let pen=false;
+  for(let t=0;t<=1.0001;t+=.025){const [la,lo,h]=slerp(A,B,t),q=pj(la,lo,R*(1+.22*h),ox,oy),q0=pj(la,lo,R,ox,oy);if(q0[2]>-.05){pen?cx.lineTo(q[0],q[1]):cx.moveTo(q[0],q[1]);pen=true}else pen=false}
+  cx.stroke();
+  const tt=((tick/240)+k/routes.length)%1,[la,lo,h]=slerp(A,B,tt),q=pj(la,lo,R*(1+.22*h),ox,oy),q0=pj(la,lo,R,ox,oy);
+  if(!RM&&q0[2]>0){cx.fillStyle='#fff';cx.beginPath();cx.arc(q[0],q[1],2.2,0,7);cx.fill()}});
+ Object.entries(city).forEach(([nm,[la,lo]])=>{const q=pj(la*D,lo*D,R,ox,oy);if(q[2]>0){const hot=nm==='Delhi';cx.fillStyle=hot?'#2ee6c5':'#fff';cx.beginPath();cx.arc(q[0],q[1],hot?4:2.6,0,7);cx.fill();
+  if(hot){cx.strokeStyle='rgba(46,230,197,.5)';cx.lineWidth=1.2;cx.beginPath();cx.arc(q[0],q[1],8+4*Math.sin(tick/20),0,7);cx.stroke();cx.fillStyle='#e6fff9';cx.font='600 12px Sora,sans-serif';cx.fillText('Delhi',q[0]+10,q[1]+4)}}});
+}
+const ro=new ResizeObserver(draw);ro.observe(cv);
+if(!RM){const loop=()=>{rot+=.0016;tick++;draw();requestAnimationFrame(loop)};requestAnimationFrame(loop)}else draw();
+
+/* ---------- hero: scroll-driven slides ---------- */
+const slides=[
+ {tab:"Overview",k:"Software and IT services",h:"One technology partner for CRM, software, AI and cloud",p:"Rizovate Solutions designs, builds and runs Salesforce systems, custom web and mobile apps, AI solutions and cloud integrations for growing businesses.",pts:["Salesforce","Web and mobile apps","AI and automation","Integrations","Cloud and DevOps"],cta:["Explore services","#services"]},
+ {tab:"Salesforce",k:"Salesforce consulting",h:"Salesforce, implemented properly across every cloud",p:"Sales, Service, Experience, Marketing, Data Cloud and Agentforce, set up around how your teams actually work.",pts:["Implementation","Apex and LWC","Data migration","Support"],cta:["Explore Salesforce","#salesforce"]},
+ {tab:"Custom software",k:"Web and mobile",h:"Web and mobile apps built around your business",p:"Portals, internal tools, SaaS products and mobile apps, designed, built and maintained by one team.",pts:["Web apps","Mobile apps","Portals","SaaS and MVPs"],cta:["See services","#services"]},
+ {tab:"AI and automation",k:"Artificial intelligence",h:"AI that does real work inside your business",p:"Multilingual voice agents, chatbots and automation connected to your CRM and data.",pts:["Voice agents","Chatbots","OpenAI and Gemini","Workflow automation"],cta:["See AI solutions","#ai"]},
+ {tab:"Cloud and integrations",k:"Connect and modernise",h:"Your systems connected, hosted and kept running",p:"APIs between ERP, CRM, payments and messaging, on cloud infrastructure with monitoring and backups.",pts:["AWS","CI/CD","ERP and payments","WhatsApp and telephony"],cta:["See technology","#tech"]}
+];
+const hero=$('hero'),n=slides.length;hero.style.setProperty('--n',n);
+$('tabs').innerHTML=slides.map((s,i)=>`<button type="button" role="tab" id="t${i}" aria-controls="s${i}" aria-selected="${i===0}">${s.tab}</button>`).join('');
+$('slides').innerHTML=slides.map((s,i)=>`<div class="slide${i?'':' on'}" id="s${i}" role="tabpanel" aria-labelledby="t${i}"><p class="kick">${s.k}</p>${i?'<h2 style="font-size:clamp(32px,4.8vw,58px);letter-spacing:-.02em">':'<h1 style="font-size:clamp(32px,4.8vw,58px)">'}${s.h}${i?'</h2>':'</h1>'}<p class="lead">${s.p}</p><ul class="pts">${s.pts.map(x=>`<li>${x}</li>`).join('')}</ul><div class="acts"><a class="btn" href="#contact" tabindex="${i?-1:0}">Let's talk</a><a class="btn ghost" href="${s.cta[1]}" tabindex="${i?-1:0}">${s.cta[0]}</a></div></div>`).join('');
+let cur=-1;
+const setHH=()=>document.documentElement.style.setProperty('--hh',document.querySelector('header').offsetHeight+'px');
+setHH();addEventListener('resize',setHH);
+const show=i=>{i=(i+n)%n;if(i===cur)return;cur=i;
+ document.querySelectorAll('.slide').forEach((el,j)=>{el.classList.toggle('on',j===i);el.querySelectorAll('a').forEach(a=>a.tabIndex=j===i?0:-1)});
+ document.querySelectorAll('#tabs button').forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});
+ $('count').textContent=`${String(i+1).padStart(2,'0')} / ${String(n).padStart(2,'0')}`;
+ $('bar').style.width=((i+1)/n*100)+'%'};
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.id.slice(1))});
+$('prev').addEventListener('click',()=>show(cur-1));$('next').addEventListener('click',()=>show(cur+1));
+$('tabs').addEventListener('keydown',e=>{if(e.key==='ArrowRight'){show(cur+1);$('t'+cur).focus()}if(e.key==='ArrowLeft'){show(cur-1);$('t'+cur).focus()}});
+show(0);
+
+/* ---------- content ---------- */
+const C=['#3b9bff','#9b6bff','#ff4fa3','#2ee6c5','#ffb547','#ff6b5b'];
+const ic={
+ sf:'<path d="M7 17h10a4 4 0 0 0 .5-7.97A5.5 5.5 0 0 0 7.2 8.5 3.5 3.5 0 0 0 7 17z"/>',
+ code:'<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13 6l-2 12"/>',
+ web:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/>',
+ mob:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+ ai:'<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
+ int:'<circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.6 10.6l6.8-3.2M8.6 13.4l6.8 3.2"/>',
+ cld:'<path d="M7 18h10a4 4 0 0 0 0-8 6 6 0 0 0-11.5 1.5A3.5 3.5 0 0 0 7 18z"/><path d="M12 11v5M10 14l2 2 2-2"/>',
+ ba:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+ sup:'<path d="M4 13a8 8 0 0 1 16 0v4a2 2 0 0 1-2 2h-1v-6h3M4 13v4a2 2 0 0 0 2 2h1v-6H4"/>'
+};
+const services=[
+ ["sf","Salesforce","Implementation, customisation and support across every Salesforce cloud.",["New org setup and data migration","Apex, LWC, Flows and Experience Cloud","Org audits, fixes and enhancements"]],
+ ["code","Custom software","Business software built around how your team actually works.",["ERPs, CRMs and internal tools","Dashboards, admin panels and reports","Clean, tested and documented code"]],
+ ["web","Web applications","Fast, secure web apps and portals, from first screen to production.",["Customer and partner portals","SaaS products and MVPs","Company websites and landing pages"]],
+ ["mob","Mobile apps","Android and iOS apps that connect to your systems and data.",["Cross-platform apps","Field and sales team apps","App store release and updates"]],
+ ["ai","AI and automation","AI that does real work inside your business, not just a demo.",["Chatbots and multilingual AI voice agents","OpenAI, Gemini and Agentforce integrations","Workflow and document automation"]],
+ ["int","Integrations","Your systems talking to each other, so nobody types data in twice.",["ERP, accounting and inventory","WhatsApp, SMS, email and telephony","Payment gateways and REST or SOAP APIs"]],
+ ["cld","Cloud and DevOps","Hosting and pipelines that keep your apps running and safe.",["AWS setup and migration","CI/CD, monitoring and alerts","Backups, encryption and access control"]],
+ ["ba","Consulting and analysis","Business analysts who turn a rough idea into a clear plan.",["Requirement study and documentation","Solution and architecture design","Technology and vendor advice"]],
+ ["sup","Support and maintenance","A team on call after launch for fixes, changes and new features.",["Monthly support plans","Performance and security updates","Training for your users and admins"]]
+];
+$('svc').innerHTML=services.map(([k,t,d,l],i)=>`<article style="--c:${C[i%6]}"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ic[k]}</svg></div><h3>${t}</h3><p>${d}</p><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
+$('megaSvc').innerHTML=services.map(s=>`<a href="#services">${s[1]}</a>`).join('');
+$('footSvc').innerHTML=services.slice(0,7).map(s=>`<a href="#services">${s[1]}</a>`).join('');
+
+const pillars=[
+ [ART.network('#3b9bff','#2ee6c5',11,'CRM'),"01 / Salesforce and CRM","Salesforce and CRM solutions","Implementation, integration and custom development across every Salesforce cloud, by developers and BAs who know the platform well.","#salesforce"],
+ [ART.portal('#9b6bff','#3b9bff',23),"02 / Custom software","Web and mobile apps that fit your business","Portals, internal tools and SaaS products on a modern stack, built and maintained by one team.","#services"],
+ [ART.chip('#ff4fa3','#9b6bff',37),"03 / AI and data","AI and automation that do real work","Voice agents, chatbots and automation that read your data and act on it, with secure cloud hosting behind them.","#ai"]
+];
+$('pillars').innerHTML=pillars.map(([a,k,t,d,h])=>`<article>${a}<div class="body"><p class="kick">${k}</p><h3 style="font-size:22px">${t}</h3><p>${d}</p><a class="more" href="${h}">Know more</a></div></article>`).join('');
+
+const sol=[
+ ["Salesforce","Sales Cloud setup","Leads, opportunities, quotes, forecasts and sales dashboards for your team.",ART.funnel('#3b9bff','#2ee6c5',101)],
+ ["Salesforce","Service Cloud setup","Cases, SLAs, omni-channel routing and a console for your support team.",ART.cases('#9b6bff','#2ee6c5',103)],
+ ["Salesforce","Experience Cloud portals","Dealer, partner and customer portals for orders, cases and documents.",ART.network('#3b9bff','#9b6bff',53,'Portal')],
+ ["Salesforce","Marketing Cloud journeys","Email and SMS journeys, segments and campaign tracking.",ART.journey('#ff4fa3','#9b6bff',107)],
+ ["Salesforce","Salesforce WhatsApp integration","Send and receive WhatsApp messages from Leads, Contacts and Cases.",ART.chat('#2ee6c5','#3b9bff',109,{h:"WhatsApp",m:[["Hi, is my order dispatched?",0],["Yes, dispatched today. Invoice attached.",1],["Great, thanks!",0]],l:"CRM",rl:"Case"})],
+ ["Salesforce","Two-way SMS from Salesforce","Bulk and automated SMS from Flows, with replies logged on the record.",ART.chat('#3b9bff','#ff4fa3',113,{h:"SMS",m:[["Your service visit is booked for 11 AM tomorrow.",1],["Can we do 3 PM?",0],["Done, moved to 3 PM.",1]],l:"Flow",rl:"SMS"})],
+ ["AI","Custom AI WhatsApp assistant","An AI bot on WhatsApp that answers, books and updates your CRM.",ART.chat('#9b6bff','#2ee6c5',127,{h:"AI assistant",m:[["Which plan suits a team of 20?",0],["Business plan fits best. Want a demo slot?",1],["Yes, Monday",0]],l:"AI",rl:"CRM"})],
+ ["AI","Multilingual AI voice agents","Calls answered, understood and logged in your CRM, in Indian languages.",ART.voice('#9b6bff','#ff4fa3',41)],
+ ["AI","Agentforce AI agents","AI agents inside Salesforce that answer, update records and take action.",ART.chip('#3b9bff','#9b6bff',131)],
+ ["Integration","ERP and payment integration","Salesforce or your app connected to ERP, accounting and payment gateways.",ART.network('#2ee6c5','#3b9bff',137,'API')],
+ ["Apps","Custom web and mobile apps","Portals, internal tools and mobile apps built on a modern stack.",ART.portal('#9b6bff','#3b9bff',139)],
+ ["Cloud","Cloud migration and DevOps","Apps moved to AWS with backups, monitoring and CI/CD.",ART.cloud('#3b9bff','#2ee6c5',71)]
+];
+$('solList').innerHTML=sol.map(([c,t,d,a])=>`<article data-c="${c}"><div class="body"><p class="kick">Solution<br><b>${c}</b></p><h3>${t}</h3><p>${d}</p></div>${a}</article>`).join('');
+const cats=['All',...new Set(sol.map(x=>x[0]))];
+$('fil').innerHTML=cats.map((c,i)=>`<button type="button" aria-pressed="${i===0}" data-c="${c}">${c==='All'?'All solutions':c} <span style="opacity:.6">${c==='All'?sol.length:sol.filter(x=>x[0]===c).length}</span></button>`).join('');
+$('fil').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=b.dataset.c;
+ $('fil').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ $('solList').querySelectorAll('article').forEach(el=>el.hidden=!(c==='All'||el.dataset.c===c))});
+$('spotArt').innerHTML=ART.voice('#3b9bff','#9b6bff',83);
+
+const clouds=[
+ ["Sales Cloud","Leads, opportunities, quotes, forecasting and sales dashboards","Sales teams and distributors"],
+ ["Service Cloud","Cases, omni-channel routing, SLAs, knowledge and field service","Support desks and service teams"],
+ ["Experience Cloud","Partner, dealer and customer portals on your Salesforce data","Dealers, partners, customers"],
+ ["Marketing Cloud","Journeys, email and SMS campaigns, segmentation","Marketing teams"],
+ ["Revenue Cloud and CPQ","Product catalogue, pricing rules, quotes and approvals","Complex pricing and B2B sales"],
+ ["Data Cloud","Unified customer profiles from many sources","Businesses with scattered data"],
+ ["Agentforce","AI agents that answer, update records and take action","Teams wanting AI on their CRM"],
+ ["Industry clouds","Health, Financial Services and Manufacturing Cloud setups","Regulated and industry-specific work"],
+ ["Platform and MuleSoft","Custom apps, APIs and integration layers","Anything Salesforce doesn't ship"]
+];
+$('cloudRows').innerHTML=clouds.map(([a,b,c])=>`<tr><td data-l="Cloud">${a}</td><td data-l="What we set up">${b}</td><td class="tag" data-l="Typical fit">${c}</td></tr>`).join('');
+
+const inds=[
+ ["Healthcare and medtech","Patient, doctor and distributor management, service tracking"],
+ ["Manufacturing","Dealer networks, orders, inventory and field service"],
+ ["Real estate","Lead management, site visits, bookings and payments"],
+ ["Financial services","Loan and policy workflows, KYC and customer service"],
+ ["Education","Admissions, student journeys and counsellor workflows"],
+ ["Retail and D2C","Orders, loyalty, WhatsApp commerce and support"],
+ ["Logistics","Shipment tracking, partner portals and billing"],
+ ["NGOs and public services","Helplines, case management and field reporting"]
+];
+$('inds').innerHTML=inds.map(([t,d],i)=>`<div style="--c:${C[i%6]}"><h3>${t}</h3><p>${d}</p></div>`).join('');
+$('megaInd').innerHTML=inds.map(([t])=>`<a href="#industries">${t}</a>`).join('');
+
+const tech=[
+ ["Salesforce",["Apex","LWC","Flows","SOQL","Experience Cloud","Agentforce","MuleSoft"]],
+ ["Web and mobile",["React","Next.js","Node.js","Python","Flutter","React Native","REST APIs"]],
+ ["AI and voice",["AI voice agents","Speech recognition","Text to speech","Language detection","OpenAI","Gemini"]],
+ ["Data and integrations",["PostgreSQL","MySQL","MongoDB","Telephony APIs","WhatsApp API","Payment gateways"]],
+ ["Cloud and DevOps",["AWS","CI/CD pipelines","Monitoring and alerts","Automated backups","Encryption","Role-based access"]]
+];
+$('techGrid').innerHTML=tech.map(([t,l],i)=>`<div style="--c:${C[i%6]}"><h3>${t}</h3><div class="chips">${l.map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
+
+const steps=[
+ ["Discover","Our BA studies your processes, users and goals, and writes down what success looks like."],
+ ["Design","We plan the architecture, screens, data, integrations and security before building."],
+ ["Build","Developers build in short cycles, with demos you can react to."],
+ ["Test","Every feature, integration and user role is tested, then you sign off before launch."],
+ ["Go live","We deploy, migrate data and train your team."],
+ ["Support","We stay on for fixes and improvements as your team starts using it."]
+];
+$('steps').innerHTML=steps.map(([t,d],i)=>`<li style="--c:${C[i%6]}"><h3>${t}</h3><p>${d}</p></li>`).join('');
+
+const models=[
+ ["Fixed-scope project","When the requirement is clear","A defined scope, timeline and price, delivered stage by stage with sign-off at each step."],
+ ["Dedicated team","When work is ongoing or still taking shape","Developers and a BA who work as part of your team, billed monthly, scaled up or down as needed."],
+ ["Support retainer","When you are already live","A monthly block of hours for fixes, small changes, admin help and releases."]
+];
+$('modelList').innerHTML=models.map(([t,w,d],i)=>`<article style="--c:${['#2ee6c5','#9b6bff','#ff4fa3'][i]}"><h3>${t}</h3><p class="when">${w}</p><p>${d}</p></article>`).join('');
+
+const why=[
+ ["One team, end to end","CRM, custom software, AI and cloud under one roof, so nothing gets lost between vendors."],
+ ["BAs and developers together","A business analyst turns your requirement into a clear spec, so developers build the right thing the first time."],
+ ["Deep Salesforce skills","When Salesforce is part of the picture, our developers know the platform inside out."],
+ ["Your data stays private","We sign NDAs, use role-based access and never share client details or project specifics."],
+ ["Clear updates","Regular demos and written status, with one point of contact who knows your project."],
+ ["Indian time, global overlap","Based in Delhi, with working hours that overlap with UK, EU and US mornings."]
+];
+$('whyList').innerHTML=why.map(([t,d],i)=>`<div style="--c:${C[i%6]}"><h3>${t}</h3><p>${d}</p></div>`).join('');
+
+const faq=[
+ ["Do you only work on Salesforce?","No. Salesforce is one of our strengths, but we also build custom web and mobile apps, AI solutions, integrations and cloud setups."],
+ ["Can you take over a project another vendor started?","Yes. We start with a short audit of the code or org, then fix or extend it without breaking what works."],
+ ["Can you connect our existing systems?","Yes. If a system has an API, or even a file export, we can connect it: ERPs, CRMs, WhatsApp and SMS providers, payment gateways, telephony and AI services."],
+ ["Can you build a product from just an idea?","Yes. Our BA works with you to shape the idea into a clear scope, then we design, build and launch it, starting with an MVP if that suits you."],
+ ["How do you price a project?","Fixed-scope work gets a fixed quote after a requirement call. Ongoing work is billed monthly per team member or as a support retainer."],
+ ["How quickly can you start?","Usually within a week of agreeing the scope. We begin with a discovery session with your team."]
+];
+$('faqList').innerHTML=faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+
+/* ---------- menus ---------- */
+const btns=[...document.querySelectorAll('.menu>div>button')];
+const closeAll=except=>btns.forEach(b=>{if(b!==except){b.setAttribute('aria-expanded','false');$(b.getAttribute('aria-controls')).classList.remove('open')}});
+btns.forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const open=b.getAttribute('aria-expanded')==='true';closeAll(b);b.setAttribute('aria-expanded',String(!open));$(b.getAttribute('aria-controls')).classList.toggle('open',!open)}));
+document.addEventListener('click',e=>{if(!e.target.closest('.menu'))closeAll()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeAll();$('menu').classList.remove('open');$('burger').setAttribute('aria-expanded','false')}});
+$('burger').addEventListener('click',()=>{const o=$('menu').classList.toggle('open');$('burger').setAttribute('aria-expanded',String(o))});
+$('menu').addEventListener('click',e=>{if(e.target.closest('a')){closeAll();$('menu').classList.remove('open');$('burger').setAttribute('aria-expanded','false')}});
+$('yr').textContent=new Date().getFullYear();
+
+/* ---------- form ---------- */
+const FORM_TO='marketingTeam@RizovateSolutions.com';
+$('f').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const v=id=>$(id).value.trim();
+ if($('hp').value)return;
+ if(!v('nm')){$('er').textContent='Add your name so we know who to reply to.';$('nm').focus();return}
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('em'))){$('er').textContent='Enter a valid email address so we can reply.';$('em').focus();return}
+ $('er').textContent='';$('done').classList.remove('show');$('ok').classList.remove('show');
+ const subject=`Website enquiry: ${v('ty')}${v('co')?' from '+v('co'):''}`;
+ const body=`Name: ${v('nm')}\nCompany: ${v('co')||'-'}\nEmail: ${v('em')}\nPhone: ${v('ph')||'-'}\nNeed: ${v('ty')}\n\n${v('ms')||'(no details added)'}`;
+ const btn=$('send');btn.disabled=true;btn.textContent='Sending…';
+ if(location.protocol==='file:'){
+  $('whyT').textContent='Open the live website to send this form';
+  $('whyText').textContent='The form sends email only from the live website (https). On a file opened from your computer it cannot send. You can email this enquiry instead.';
+  $('out').textContent=`Subject: ${subject}\n\n${body}`;
+  $('mail').href=`mailto:marketingTeam@RizovateSolutions.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  $('done').classList.add('show');btn.disabled=false;btn.textContent='Send enquiry';return}
+ try{
+  const r=await fetch(`https://formsubmit.co/ajax/${FORM_TO}`,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+   body:JSON.stringify({name:v('nm'),company:v('co')||'-',email:v('em'),phone:v('ph')||'-',need:v('ty'),message:v('ms')||'-',_subject:subject,_template:'table',_captcha:'false'})});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok||String(j.success)!=='true'){const m=String(j.message||'');
+   if(/activat/i.test(m)){$('ok').textContent='Almost there: an activation email has been sent to the inbox that receives these enquiries. Click "Activate Form" in that email, then send again.';$('ok').classList.add('show');return}
+   throw new Error(m||'failed')}
+  $('ok').textContent=`Thanks ${v('nm')}, your enquiry has been sent. We'll reply to ${v('em')} within one working day.`;$('ok').classList.add('show');
+  $('f').reset();
+ }catch(err){
+  const blocked=err instanceof TypeError;
+  $('whyT').textContent=blocked?'Sending is blocked on this page':"We couldn't send it from here";
+  $('whyText').textContent=(blocked?'This page cannot reach the email service (a preview or blocked network). On the live website the form sends directly. ':'The email service replied: '+String(err.message||'error').slice(0,160)+'. ')+'You can email this enquiry to marketingTeam@RizovateSolutions.com instead.';
+  $('out').textContent=`Subject: ${subject}\n\n${body}`;
+  $('mail').href=`mailto:marketingTeam@RizovateSolutions.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  $('done').classList.add('show');
+ }finally{btn.disabled=false;btn.textContent='Send enquiry'}
+});
+$('cp').addEventListener('click',async e=>{
+ try{await navigator.clipboard.writeText('To: marketingTeam@RizovateSolutions.com\n'+$('out').textContent);e.target.textContent='Copied'}
+ catch(_){e.target.textContent='Select the text above to copy'}
+});
+}
+</script>
+</body>
+</html>
